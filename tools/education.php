@@ -205,7 +205,7 @@ if (!function_exists('itlp_e')) {
       <?php echo itlp_e('program-lede'); ?>
     </p>
 
-    <p><strong><?php echo itlp_e('update'); ?></strong> <time datetime="2026-10-12"> 12/10/2026</time></p>
+    <p><strong><?php echo itlp_e('update'); ?></strong> <time datetime="2026-11-28"> 28/11/2026</time></p>
   </header>
 
   <hr style="margin:2rem 0;" />
@@ -308,7 +308,7 @@ if (!function_exists('itlp_e')) {
         <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('PUBLIC-SPENDING-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
       </p>
       <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary"><?php echo itlp_e('soon'); ?></a>
+        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_Spesa_pubblica.pdf" download><?php echo itlp_e('download_pdf_it'); ?></a>
       </div>
     </li>
 
