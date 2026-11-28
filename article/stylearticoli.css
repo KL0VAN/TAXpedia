@@ -29,26 +29,6 @@
   gap: 18px;
 }
 
-.posts-archive-page .posts-grid{
-  grid-template-columns: repeat(2, minmax(320px, 420px));
-  justify-content: center;
-  align-items: start;
-  gap: 24px;
-}
-
-.posts-archive-page .posts-grid a.post-card-link{
-  width: 100%;
-  max-width: 420px;
-  min-height: 0;
-  justify-self: center;
-}
-
-.posts-archive-page .posts-grid .post-thumb{
-  height: auto;
-  min-height: 220px;
-  aspect-ratio: 3 / 2;
-}
-
 /* Card come link */
 .posts-grid a.post-card-link{
   position: relative;
@@ -177,33 +157,169 @@
 /* Se nel file resta qualche vecchio bottone, lo nascondiamo */
 .post-card .post-link{ display: none !important; }
 
-@media (max-width: 960px){
-  .posts-archive-page .posts-grid{
-    grid-template-columns: repeat(2, minmax(260px, 1fr));
-    gap: 18px;
-  }
-
-  .posts-archive-page .posts-grid a.post-card-link{
-    max-width: none;
-    justify-self: stretch;
-  }
-
-  .posts-archive-page .posts-grid .post-thumb{
-    min-height: 0;
-  }
-}
-
 @media (max-width: 560px){
   .posts-grid .post-thumb{ height: 140px; }
   .posts-grid{ gap: 14px; }
-  .posts-archive-page .posts-grid{
-    grid-template-columns: 1fr;
-    gap: 16px;
+}
+
+/* Portrait cards for the main archive. */
+.posts-archive-page .archive-card-grid{
+  grid-template-columns: minmax(0, 340px);
+  justify-content: center;
+  gap: clamp(14px, 1.4vw, 20px);
+}
+
+@media (min-width: 600px){
+  .posts-archive-page .archive-card-grid{
+    grid-template-columns: repeat(2, minmax(0, 340px));
+  }
+}
+
+@media (min-width: 960px){
+  .posts-archive-page .archive-card-grid{
+    grid-template-columns: repeat(3, minmax(0, 340px));
+  }
+}
+
+.posts-archive-page .archive-card{
+  --cover-tone: 35 55 70;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgb(var(--cover-tone));
+  color: #fff;
+  text-decoration: none;
+}
+
+.posts-archive-page .archive-card[data-cover-tone="warm"]{ --cover-tone: 57 47 39; }
+.posts-archive-page .archive-card[data-cover-tone="petrol"]{ --cover-tone: 21 55 52; }
+.posts-archive-page .archive-card[data-cover-tone="graphite"]{ --cover-tone: 43 48 54; }
+.posts-archive-page .archive-card[data-cover-tone="blue"]{ --cover-tone: 34 59 87; }
+
+.posts-archive-page .archive-card:focus-visible{
+  outline: 3px solid var(--brand, #003399);
+  outline-offset: 4px;
+}
+
+.posts-archive-page .archive-card-cover{
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: 62%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(#000 76%, transparent);
+}
+
+.posts-archive-page .archive-card-cover--contain{
+  inset: 17% 7% auto;
+  width: 86%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  mask-image: none;
+}
+
+.posts-archive-page .archive-card-body{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .42rem;
+  min-height: 50%;
+  padding: .65rem clamp(.85rem, 1.6vw, 1.125rem) 1rem;
+  overflow-wrap: anywhere;
+  background: linear-gradient(rgb(var(--cover-tone) / .86), rgb(var(--cover-tone)) 65%);
+}
+
+/* Anchor the fade to the text, including when a longer title needs more space. */
+.posts-archive-page .archive-card-body::before{
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: clamp(70px, 9vw, 112px);
+  background: linear-gradient(
+    rgb(var(--cover-tone) / 0),
+    rgb(var(--cover-tone) / .13) 36%,
+    rgb(var(--cover-tone) / .49) 72%,
+    rgb(var(--cover-tone) / .86)
+  );
+  pointer-events: none;
+}
+
+.posts-archive-page .archive-card-country{
+  margin: 0;
+  color: #e3ebf2;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.posts-archive-page .archive-card-title{
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.06rem, 1.9vw, 1.25rem);
+  line-height: 1.3;
+}
+
+.posts-archive-page .archive-card-excerpt{
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  color: #edf1f4;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.posts-archive-page .archive-card-excerpt:empty{
+  display: none;
+}
+
+.posts-archive-page .archive-card-meta{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .75rem;
+  margin-top: auto;
+  padding-top: .65rem;
+  font-size: .75rem;
+}
+
+.posts-archive-page .archive-card-meta time{
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.posts-archive-page .archive-card-tag{
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  padding: .13rem .55rem;
+  background: rgba(255, 255, 255, .12);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
+  .posts-archive-page .archive-card{
+    transition: box-shadow .2s ease-out;
   }
 
-  .posts-archive-page .posts-grid .post-thumb{
-    height: auto;
-    aspect-ratio: 3 / 2;
+  .posts-archive-page .archive-card:hover{
+    box-shadow: 0 5px 16px rgba(15, 23, 42, .18);
   }
 }
 
@@ -367,11 +483,7 @@
     flex: 1 1 220px;
   }
 }
-.posts-archive-page .posts-grid .post-body{
-  gap: 12px;
-}
-
-/* GET filters and pagination use the archive's existing card design. */
+/* GET filters and pagination. */
 .posts-controls label { display: block; margin-bottom: .4rem; font-size: .85rem; font-weight: 700; }
 .posts-controls .posts-search, .posts-controls .posts-select { min-width: 0; flex: 1 1 180px; }
 .posts-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
@@ -380,7 +492,6 @@
 .posts-pagination .btn { min-width: 44px; padding-inline: .8rem; font-variant-numeric: tabular-nums; }
 .posts-pagination .btn[aria-current="page"] { background: var(--brand, #003399); border-color: var(--brand, #003399); color: #fff; box-shadow: inset 0 -3px 0 var(--accent, #ffcc00); }
 .posts-pagination { align-items: center; }
-.posts-archive-page .post-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
 @media (max-width: 420px) {
   .posts-controls .posts-search, .posts-controls .posts-select { flex-basis: 100%; }
 }

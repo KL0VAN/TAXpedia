@@ -95,33 +95,37 @@ uasort($country_options, static function (array $a, array $b) use ($tp_lang): in
         : $__t('Nessun risultato. Prova a cambiare ricerca o filtri.', 'No results. Try changing your search or filters.')); ?></p>
       <?php endif; ?>
 
-      <div class="posts-grid">
-        <?php foreach ($archive_cards as $card):
+      <div class="posts-grid archive-card-grid">
+        <?php foreach ($archive_cards as $index => $card):
           $country = tp_article_text($card, 'country', $tp_lang);
-          $tag = tp_article_text($card, 'tag', $tp_lang);
+          $tag = tp_article_text($card, 'tag', $tp_lang) ?: tp_article_types()[$card['content_type']][$tp_lang];
           $date = tp_article_text($card, 'date', $tp_lang);
           $title = tp_article_text($card, 'title', $tp_lang);
           $excerpt = tp_article_text($card, 'excerpt', $tp_lang);
-          $aria = tp_article_text($card, 'aria', $tp_lang);
-          if ($aria === '' || $aria === 'Apri' || $aria === 'Open') $aria = $__t('Apri: ', 'Open: ') . $title;
+          $title_id = 'archive-card-title-' . $index;
+          $cover = $card['archive_cover'] ?? [];
+          $cover_x = max(0, min(100, (int) ($cover['x'] ?? 50)));
+          $cover_y = max(0, min(100, (int) ($cover['y'] ?? 50)));
         ?>
-        <a class="post-card post-card-link"
+        <a class="archive-card"
            href="<?php echo $__h((string) ($card['link'] ?? '#')); ?>"
-           aria-label="<?php echo $__h((string) $aria); ?>">
-          <div class="post-thumb" aria-hidden="true"><?php if ($card['thumb'] !== ''): ?><img src="<?php echo $__h($card['thumb']); ?>" alt="" width="640" height="420" loading="lazy" decoding="async"><?php endif; ?></div>
-          <div class="post-body">
-            <div class="post-top">
-              <?php if ($country !== ''): ?>
-              <p class="post-country"><?php echo $__h((string) $country); ?></p>
-              <?php endif; ?>
-              <?php if ($tag !== ''): ?>
-              <p class="post-tag"><?php echo $__h((string) $tag); ?></p>
-              <?php endif; ?>
-              <time class="post-date" datetime="<?php echo $__h((string) ($card['date_iso'] ?? '')); ?>"><?php echo $__h((string) $date); ?></time>
+           <?php if (isset($cover['tone'])): ?>data-cover-tone="<?php echo $__h($cover['tone']); ?>"<?php endif; ?>
+           aria-labelledby="<?php echo $__h($title_id); ?>">
+          <?php if ($card['thumb'] !== ''): ?>
+          <img class="archive-card-cover<?php if (($cover['fit'] ?? '') === 'contain') echo ' archive-card-cover--contain'; ?>"
+               src="<?php echo $__h($card['thumb']); ?>" alt="" loading="lazy" decoding="async" onerror="this.remove()"
+               <?php if (isset($cover['x']) || isset($cover['y'])): ?>style="object-position: <?php echo $cover_x; ?>% <?php echo $cover_y; ?>%"<?php endif; ?>>
+          <?php endif; ?>
+          <div class="archive-card-body">
+            <?php if ($country !== ''): ?>
+            <p class="archive-card-country"><?php echo $__h($country); ?></p>
+            <?php endif; ?>
+            <h3 class="archive-card-title" id="<?php echo $__h($title_id); ?>"><?php echo $__h($title); ?></h3>
+            <p class="archive-card-excerpt"><?php echo $__h($excerpt); ?></p>
+            <div class="archive-card-meta">
+              <span class="archive-card-tag"><?php echo $__h($tag); ?></span>
+              <time datetime="<?php echo $__h($card['date_iso']); ?>"><?php echo $__h($date); ?></time>
             </div>
-            <h3 class="post-title"><?php echo $__h((string) $title); ?></h3>
-            <p class="post-excerpt"><?php echo $__h((string) $excerpt); ?></p>
-            <span class="post-open" aria-hidden="true"><?php echo $__h($__t('Apri →', 'Open →')); ?></span>
           </div>
         </a>
         <?php endforeach; ?>
