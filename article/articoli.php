@@ -47,6 +47,9 @@ uasort($country_options, static function (array $a, array $b) use ($tp_lang): in
 
       <form class="posts-controls" method="get" action="/article/articoli.php" role="search" aria-label="<?php echo $__h($__t('Filtri articoli', 'Article filters')); ?>">
         <input type="hidden" name="lang" value="<?php echo $__h($tp_lang); ?>">
+        <?php if ($filters['authors'] !== ''): ?>
+        <input type="hidden" name="authors" value="<?php echo $__h($filters['authors']); ?>">
+        <?php endif; ?>
         <div class="posts-controls-row">
           <div class="posts-search">
             <label for="postSearch"><?php echo $__h($__t('Cerca', 'Search')); ?></label>

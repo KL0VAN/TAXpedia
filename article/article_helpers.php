@@ -107,8 +107,8 @@ function tp_article_public_cards(?array $cards = null, ?string $lang = null): ar
 }
 
 function tp_article_filters(array $input): array {
-  $filters = ['country'=>'', 'topic'=>'', 'type'=>'', 'q'=>'', 'sort'=>'newest', 'page'=>1, 'invalid'=>false];
-  foreach (['country', 'topic', 'type', 'q', 'sort', 'page'] as $key) {
+  $filters = ['country'=>'', 'topic'=>'', 'type'=>'', 'authors'=>'', 'q'=>'', 'sort'=>'newest', 'page'=>1, 'invalid'=>false];
+  foreach (['country', 'topic', 'type', 'authors', 'q', 'sort', 'page'] as $key) {
     if (!isset($input[$key])) continue;
     if (!is_string($input[$key]) || strlen($input[$key]) > ($key === 'q' ? 500 : 100) || !preg_match('//u', $input[$key])) {
       $filters['invalid'] = true;
@@ -119,6 +119,9 @@ function tp_article_filters(array $input): array {
       $code = tp_article_country_code($raw);
       if ($code === null) $filters['invalid'] = true;
       $filters[$key] = $code ?? '';
+    } elseif ($key === 'authors') {
+      if ($raw !== '' && !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $raw)) $filters['invalid'] = true;
+      else $filters[$key] = $raw;
     } elseif ($key === 'page') {
       if (!preg_match('/^[1-9][0-9]{0,5}$/D', $raw)) $filters['invalid'] = true;
       else $filters[$key] = (int) $raw;
@@ -137,8 +140,9 @@ function tp_article_select(array $cards, array $filters, string $lang): array {
   $country = $filters['country'] ?? '';
   $topic = $filters['topic'] ?? '';
   $type = $filters['type'] ?? '';
+  $author = $filters['authors'] ?? '';
   $query = tp_article_normalize($filters['q'] ?? '');
-  $matches = array_filter(tp_article_public_cards($cards, $lang), static function (array $card) use ($country, $topic, $type, $query, $lang): bool {
+  $matches = array_filter(tp_article_public_cards($cards, $lang), static function (array $card) use ($country, $topic, $type, $author, $query, $lang): bool {
     if ($country !== '') {
       if (!in_array($card['content_type'], ['article', 'sector'], true)) return false;
       if ($country === 'EU') {
@@ -147,6 +151,10 @@ function tp_article_select(array $cards, array $filters, string $lang): array {
     }
     if ($topic !== '' && !in_array($topic, $card['topics'] ?? [], true)) return false;
     if ($type !== '' && $card['content_type'] !== $type) return false;
+    if ($author !== '') {
+      $authors = $card['authors'] ?? [];
+      if (!is_array($authors) || !in_array($author, $authors, true)) return false;
+    }
     if ($query !== '') {
       $text = tp_article_text($card, 'title', $lang) . ' ' . tp_article_text($card, 'excerpt', $lang) . ' ' . tp_article_text($card, 'country', $lang) . ' ' . tp_article_text($card, 'tag', $lang);
       foreach ($card['topics'] ?? [] as $id) $text .= ' ' . (tp_article_topics()[$id][$lang] ?? '');
@@ -172,7 +180,7 @@ function tp_article_page(array $cards, int $page, int $size = 12): array {
 
 function tp_article_archive_url(array $filters, string $lang, int $page = 1): string {
   $parameters = ['lang'=>$lang];
-  foreach (['country', 'topic', 'type', 'q'] as $key) {
+  foreach (['country', 'topic', 'type', 'authors', 'q'] as $key) {
     if (($filters[$key] ?? '') !== '') $parameters[$key] = $filters[$key];
   }
   if ($page > 1) $parameters['page'] = $page;

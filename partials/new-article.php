@@ -62,51 +62,50 @@ $home_cards = array_slice($home_cards, 0, 5);
       </p>
     </div>
 
-    <div class="posts-grid"
+    <div class="posts-grid posts-grid--editorial"
          role="list"
          aria-label="<?php echo $na_h($na_t('Ultimi cinque articoli', 'Latest five articles')); ?>">
-      <?php foreach ($home_cards as $card):
+      <?php foreach ($home_cards as $index => $card):
         $tag = $na_is_en ? ($card['tag_en'] ?? '') : ($card['tag_it'] ?? '');
         $date = $na_is_en ? ($card['date_en'] ?? '') : ($card['date_it'] ?? '');
         $title = $na_is_en ? ($card['title_en'] ?? '') : ($card['title_it'] ?? '');
         $excerpt = $na_is_en ? ($card['excerpt_en'] ?? '') : ($card['excerpt_it'] ?? '');
-        $aria = $na_is_en ? ($card['aria_en'] ?? '') : ($card['aria_it'] ?? '');
+        $country = tp_article_text($card, 'country', $na_lang);
         $thumb = trim((string) ($card['thumb'] ?? ''));
+        $title_id = 'home-post-title-' . $index;
+        $cover = $card['archive_cover'] ?? [];
+        $cover_x = max(0, min(100, (int) ($cover['x'] ?? 50)));
+        $cover_y = max(0, min(100, (int) ($cover['y'] ?? 50)));
         $card_date = $na_date($card);
         $date_iso = $card_date
           ? $card_date->format('Y-m-d')
           : (string) ($card['date_iso'] ?? '');
-
-        if ($aria === '' || $aria === 'Apri' || $aria === 'Open') {
-          $aria = $na_t('Apri: ', 'Open: ') . $title;
-        }
       ?>
-      <a class="post-card post-card-link"
-         role="listitem"
-         href="<?php echo $na_h((string) ($card['link'] ?? '#')); ?>"
-         aria-label="<?php echo $na_h((string) $aria); ?>">
-        <?php if ($thumb !== ''): ?>
-        <img class="post-thumb"
-             src="<?php echo $na_h($thumb); ?>"
-             alt=""
-             width="640"
-             height="360"
-             loading="lazy"
-             decoding="async"
-             fetchpriority="low">
-        <?php endif; ?>
-        <div class="post-body">
-          <div class="post-top">
-            <?php if ($tag !== ''): ?>
-            <p class="post-tag"><?php echo $na_h((string) $tag); ?></p>
+      <div class="home-editorial-slide" role="listitem">
+        <a class="archive-card"
+           href="<?php echo $na_h((string) ($card['link'] ?? '#')); ?>"
+           aria-labelledby="<?php echo $na_h($title_id); ?>"
+           <?php if (isset($cover['tone'])): ?>data-cover-tone="<?php echo $na_h($cover['tone']); ?>"<?php endif; ?>>
+          <?php if ($thumb !== ''): ?>
+          <img class="archive-card-cover<?php if (($cover['fit'] ?? '') === 'contain') echo ' archive-card-cover--contain'; ?>"
+               src="<?php echo $na_h($thumb); ?>" alt="" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()"
+               <?php if (isset($cover['x']) || isset($cover['y'])): ?>style="object-position: <?php echo $cover_x; ?>% <?php echo $cover_y; ?>%"<?php endif; ?>>
+          <?php endif; ?>
+          <div class="archive-card-body">
+            <?php if ($country !== ''): ?>
+            <p class="archive-card-country"><?php echo $na_h($country); ?></p>
             <?php endif; ?>
-            <time class="post-date" datetime="<?php echo $na_h($date_iso); ?>"><?php echo $na_h((string) $date); ?></time>
+            <h3 class="archive-card-title" id="<?php echo $na_h($title_id); ?>"><?php echo $na_h((string) $title); ?></h3>
+            <p class="archive-card-excerpt"><?php echo $na_h((string) $excerpt); ?></p>
+            <div class="archive-card-meta">
+              <?php if ($tag !== ''): ?>
+              <span class="archive-card-tag"><?php echo $na_h((string) $tag); ?></span>
+              <?php endif; ?>
+              <time datetime="<?php echo $na_h($date_iso); ?>"><?php echo $na_h((string) $date); ?></time>
+            </div>
           </div>
-          <h3 class="post-title"><?php echo $na_h((string) $title); ?></h3>
-          <p class="post-excerpt"><?php echo $na_h((string) $excerpt); ?></p>
-          <span class="post-open" aria-hidden="true"><?php echo $na_h($na_t('Apri →', 'Open →')); ?></span>
-        </div>
-      </a>
+        </a>
+      </div>
       <?php endforeach; ?>
     </div>
 

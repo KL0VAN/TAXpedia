@@ -37,8 +37,6 @@ $FP_I18N = array(
     'articles_h2'      => "Articoli pubblicati",
     'articles_intro'   => "Gli articoli e i contributi pubblicati da Ottilia Ogliari su TAXpedia.",
     'articles_empty'   => "Nessun articolo pubblicato per ora.",
-    'articles_all'     => "Vedi tutti gli articoli di Ottilia",
-    'article_read'      => "Leggi l'articolo",
   ),
 
   'en' => array(
@@ -66,8 +64,6 @@ $FP_I18N = array(
     'articles_h2'      => "Published articles",
     'articles_intro'   => "Articles and contributions published by Ottilia Ogliari on TAXpedia.",
     'articles_empty'   => "No articles published yet.",
-    'articles_all'     => "See all Ottilia's articles",
-    'article_read'      => "Read the article",
   ),
 );
 
@@ -94,24 +90,6 @@ $FP_AUTHOR_SLUG = 'ottilia-ogliari';
 $FP_AUTHOR_ARTICLE_LIMIT = 6;
 require_once __DIR__ . '/../../article/article_helpers.php';
 $FP_ARTICLES = tp_article_public_cards(null, $FP_LANG);
-
-if (!function_exists('fp_article_lang_value')) {
-  function fp_article_lang_value($article, $base_key, $lang) {
-    $suffix = ($lang === 'en') ? 'en' : 'it';
-    $localized_key = $base_key . '_' . $suffix;
-
-    if (isset($article[$localized_key]) && $article[$localized_key] !== '') {
-      return $article[$localized_key];
-    }
-
-    $fallback_key = $base_key . '_it';
-    if (isset($article[$fallback_key])) {
-      return $article[$fallback_key];
-    }
-
-    return '';
-  }
-}
 
 if (!function_exists('fp_normalize_article_authors')) {
   function fp_normalize_article_authors($article) {
@@ -178,6 +156,7 @@ $FP_AUTHOR_ARTICLES = fp_filter_author_articles($FP_ARTICLES, $FP_AUTHOR_SLUG, $
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styleIndex.css" />
   <link rel="stylesheet" href="../AboutUs.css?v=<?php echo filemtime(__DIR__ . '/../AboutUs.css'); ?>" />
+  <link rel="stylesheet" href="/article/stylearticoli.css" />
 
   <style>
     .founder-profile {
@@ -335,79 +314,6 @@ $FP_AUTHOR_ARTICLES = fp_filter_author_articles($FP_ARTICLES, $FP_AUTHOR_SLUG, $
       max-width: 720px;
     }
 
-    .author-articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 1.1rem;
-    }
-
-    .author-articles-grid .article-card {
-      display: flex;
-      flex-direction: column;
-      gap: .65rem;
-      min-height: 100%;
-      padding: 1rem;
-      border: 1px solid rgba(15, 23, 42, .08);
-      border-radius: 18px;
-      background: rgba(248, 250, 252, .72);
-    }
-
-    .author-articles-grid .article-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .45rem;
-      align-items: center;
-      color: var(--muted);
-      font-size: .84rem;
-      font-weight: 700;
-    }
-
-    .author-articles-grid .article-meta span {
-      display: inline-flex;
-      align-items: center;
-      padding: .22rem .5rem;
-      border-radius: 999px;
-      background: rgba(35, 91, 160, .08);
-      color: var(--brand);
-    }
-
-    .author-articles-grid .article-card h3 {
-      margin: 0;
-      color: var(--brand);
-      font-family: Merriweather, serif;
-      font-size: 1.05rem;
-      line-height: 1.35;
-    }
-
-    .author-articles-grid .article-card h3 a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .author-articles-grid .article-card h3 a:hover,
-    .author-articles-grid .article-card h3 a:focus {
-      text-decoration: underline;
-    }
-
-    .author-articles-grid .article-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .author-articles-grid .article-link {
-      margin-top: auto;
-      color: var(--brand);
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .author-articles-grid .article-link:hover,
-    .author-articles-grid .article-link:focus {
-      text-decoration: underline;
-    }
-
     .article-empty {
       margin-top: 1rem;
       padding: 1rem;
@@ -510,47 +416,12 @@ $FP_AUTHOR_ARTICLES = fp_filter_author_articles($FP_ARTICLES, $FP_AUTHOR_SLUG, $
         <h2 id="articles-heading"><?php echo fp_e('articles_h2'); ?></h2>
         <p><?php echo fp_e('articles_intro'); ?></p>
 
-        <?php if (empty($FP_AUTHOR_ARTICLES)): ?>
-          <p class="article-empty"><?php echo fp_e('articles_empty'); ?></p>
-        <?php else: ?>
-          <div id="author-articles" class="author-articles-grid">
-            <?php foreach ($FP_AUTHOR_ARTICLES as $article): ?>
-              <?php
-                $article_title = fp_article_lang_value($article, 'title', $FP_LANG);
-                $article_excerpt = fp_article_lang_value($article, 'excerpt', $FP_LANG);
-                $article_country = fp_article_lang_value($article, 'country', $FP_LANG);
-                $article_tag = fp_article_lang_value($article, 'tag', $FP_LANG);
-                $article_date = fp_article_lang_value($article, 'date', $FP_LANG);
-                $article_link = isset($article['link']) ? $article['link'] : '#';
-              ?>
-              <article class="article-card">
-                <div class="article-meta">
-                  <?php if ($article_country !== ''): ?><span><?php echo htmlspecialchars($article_country, ENT_QUOTES, 'UTF-8'); ?></span><?php endif; ?>
-                  <?php if ($article_tag !== ''): ?><span><?php echo htmlspecialchars($article_tag, ENT_QUOTES, 'UTF-8'); ?></span><?php endif; ?>
-                  <?php if ($article_date !== ''): ?><span><?php echo htmlspecialchars($article_date, ENT_QUOTES, 'UTF-8'); ?></span><?php endif; ?>
-                </div>
-
-                <h3>
-                  <a href="<?php echo htmlspecialchars($article_link, ENT_QUOTES, 'UTF-8'); ?>">
-                    <?php echo htmlspecialchars($article_title, ENT_QUOTES, 'UTF-8'); ?>
-                  </a>
-                </h3>
-
-                <?php if ($article_excerpt !== ''): ?>
-                  <p><?php echo htmlspecialchars($article_excerpt, ENT_QUOTES, 'UTF-8'); ?></p>
-                <?php endif; ?>
-
-                <a class="article-link" href="<?php echo htmlspecialchars($article_link, ENT_QUOTES, 'UTF-8'); ?>">
-                  <?php echo fp_e('article_read'); ?> →
-                </a>
-              </article>
-            <?php endforeach; ?>
-          </div>
-        <?php endif; ?>
-
-        <a class="profile-all-articles" href="/article/articoli.php?lang=<?php echo urlencode($FP_LANG); ?>&amp;authors=<?php echo urlencode($FP_AUTHOR_SLUG); ?>">
-          <?php echo fp_e('articles_all'); ?> →
-        </a>
+        <?php
+        $profile_article_cards = $FP_AUTHOR_ARTICLES;
+        $profile_article_lang = $FP_LANG;
+        $profile_article_empty = fp_t('articles_empty');
+        require __DIR__ . '/../../partials/profile-articles.php';
+        ?>
       </section>
     </article>
   </main>
