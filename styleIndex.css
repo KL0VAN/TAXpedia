@@ -660,6 +660,84 @@ main.container {
     .edu-card{min-height:auto}
   }
 
+/* ===================== HOME: L'EUROPA SOTTO CASA ===================== */
+.home-page .home-programme{
+  padding-block:clamp(1.6rem, 3.1vw, 2.4rem);
+  background:#fff;
+  scroll-margin-top:5rem;
+}
+
+.home-page .home-programme__grid{
+  display:grid;
+  grid-template-columns:minmax(0, .62fr) minmax(0, 1fr);
+  align-items:center;
+  gap:clamp(1rem, 4vw, 3rem);
+}
+
+.home-page .home-programme__logo{
+  display:block;
+  width:min(100%, 390px);
+  height:auto;
+}
+
+.home-page .home-programme__label{
+  margin:0 0 .4rem;
+  color:var(--brand);
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.075em;
+  text-transform:uppercase;
+}
+
+.home-page .home-programme h2{
+  margin:0 0 .75rem;
+  color:var(--brand);
+  font-size:clamp(1.65rem, 3vw, 2.45rem);
+}
+
+.home-page .home-programme h2::after{
+  content:"";
+  display:block;
+  width:3rem;
+  height:3px;
+  margin-top:.55rem;
+  background:var(--accent);
+}
+
+.home-page .home-programme__description{
+  max-width:62ch;
+  margin:0 0 .9rem;
+  color:var(--muted);
+}
+
+.home-page .home-programme__cta{
+  border-color:var(--brand);
+  border-radius:8px;
+  background:var(--brand);
+  color:#fff;
+  box-shadow:none;
+}
+
+.home-page .home-programme__cta:hover{
+  background:#082965;
+  border-color:#082965;
+}
+
+.home-page .home-programme__cta:focus-visible{
+  outline:3px solid var(--brand);
+  outline-offset:3px;
+}
+
+@media (max-width: 700px){
+  .home-page .home-programme__grid{
+    grid-template-columns:minmax(0, 1fr);
+  }
+
+  .home-page .home-programme__logo{
+    width:min(100%, 300px);
+  }
+}
+
 /* ===================== HOME: COME FUNZIONA IL CALCOLATORE =====================
    Classi dedicate alla homepage per evitare effetti sulle altre pagine che
    condividono styleIndex.css. */

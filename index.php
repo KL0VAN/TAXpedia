@@ -2,6 +2,9 @@
 require_once __DIR__ . '/i18n/i18n.php';
 
 $lang = tp_lang();
+$home_programme_logo = $lang === 'en'
+  ? ['file' => 'europe-on-your-doorstep-eng.png', 'width' => 1920, 'height' => 819]
+  : ['file' => 'europa-alla-tua-porta-it.png', 'width' => 1916, 'height' => 821];
 
 $page_i18n = array(
   // NAV + FOOTER
@@ -32,6 +35,15 @@ $page_i18n = array(
   'hero_micro' => ($lang === 'en') ? 'Free • official data • no registration' : 'Gratis • dati ufficiali • nessuna registrazione',
   'trust_1' => ($lang === 'en') ? 'Data from <strong>official</strong> sources' : 'Dati da fonti <strong>ufficiali</strong>',
   'trust_2' => ($lang === 'en') ? 'No registration required' : 'Nessuna registrazione richiesta',
+
+  // EUROPE ON YOUR DOORSTEP
+  'home_programme_logo' => ($lang === 'en') ? 'Europe on Your Doorstep' : 'L’Europa sotto casa',
+  'home_programme_label' => ($lang === 'en') ? 'A TAXpedia programme' : 'Un programma di TAXpedia',
+  'home_programme_title' => ($lang === 'en') ? 'Europe, closer to you.' : 'L’Europa vicino a te.',
+  'home_programme_description' => ($lang === 'en')
+    ? 'Explore how European funding transforms local communities. Through our programme, you can investigate a project in your area and contribute to a better understanding of Europe.'
+    : 'Racconta come i finanziamenti europei trasformano le comunità locali. Con il nostro programma, puoi approfondire un progetto del tuo territorio e contribuire alla divulgazione europea.',
+  'home_programme_cta' => ($lang === 'en') ? 'Discover the programme' : 'Scopri il programma',
 
   // HOW THE CALCULATOR WORKS
   'calc_flow_eyebrow' => ($lang === 'en') ? 'How the TAXpedia calculator works' : 'Come funziona il calcolatore TAXpedia',
@@ -207,6 +219,23 @@ $GLOBALS['TP_I18N'] = $page_i18n + $GLOBALS['TP_I18N'];
 
       <div class="hero-map" aria-hidden="true">
         <img class="eu-map-img" src="imm/eu-map.svg" alt="" loading="eager" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section id="home-programme" class="home-programme" aria-labelledby="home-programme-title">
+    <div class="container home-programme__grid">
+      <img class="home-programme__logo"
+           src="/aboutus/imm/logo/<?php echo htmlspecialchars($home_programme_logo['file'], ENT_QUOTES, 'UTF-8'); ?>"
+           width="<?php echo $home_programme_logo['width']; ?>" height="<?php echo $home_programme_logo['height']; ?>"
+           alt="<?php echo e('home_programme_logo'); ?>" decoding="async">
+      <div class="home-programme__copy">
+        <p class="home-programme__label"><?php echo e('home_programme_label'); ?></p>
+        <h2 id="home-programme-title"><?php echo e('home_programme_title'); ?></h2>
+        <p class="home-programme__description"><?php echo e('home_programme_description'); ?></p>
+        <a class="btn home-programme__cta" href="/aboutus/open-call.php?lang=<?php echo rawurlencode($lang); ?>">
+          <?php echo e('home_programme_cta'); ?> <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>

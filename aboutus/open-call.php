@@ -52,7 +52,7 @@ $TPL_ARTICLE_I18N = array(
 'logo_alt' => 'Logo L’Europa sotto casa — un programma TAXpedia',
 'subject' => 'Open call — L’Europa sotto casa — Proposta articolo',
 'nav' => 'In questa pagina',
-'links' => '<a href="#tema">Il tema</a> · <a href="#destinatari">Destinatari</a> · <a href="#argomenti">Argomenti</a> · <a href="#candidatura">Candidatura</a> · <a href="#articolo">Seconda fase</a> · <a href="#criteri">Criteri editoriali</a>',
+'links' => ['tema' => 'Il tema', 'destinatari' => 'Destinatari', 'argomenti' => 'Argomenti', 'candidatura' => 'Candidatura', 'articolo' => 'Seconda fase', 'criteri' => 'Criteri editoriali'],
 'contact' => 'Invia abstract, presentazione e fonti iniziali a:',
 ),
 'en' => array(
@@ -74,7 +74,7 @@ $TPL_ARTICLE_I18N = array(
 'logo_alt' => 'Europe on Your Doorstep — a TAXpedia programme logo',
 'subject' => 'Open call — Europe on Your Doorstep — Article proposal',
 'nav' => 'On this page',
-'links' => '<a href="#tema">The theme</a> · <a href="#destinatari">Who can apply</a> · <a href="#argomenti">Topics</a> · <a href="#candidatura">Your proposal</a> · <a href="#articolo">Stage two</a> · <a href="#criteri">Editorial criteria</a>',
+'links' => ['tema' => 'The theme', 'destinatari' => 'Who can apply', 'argomenti' => 'Topics', 'candidatura' => 'Your proposal', 'articolo' => 'Stage two', 'criteri' => 'Editorial criteria'],
 'contact' => 'Send your abstract, introduction and initial sources to:',
 ),
 );
@@ -114,49 +114,310 @@ if (!function_exists('tpl_article_e')) {
 
 
   <style>
-    #main.call-page { width:100%; max-width:1200px; margin:0 auto; padding:64px 40px 80px; box-sizing:border-box; text-align:left; }
-    .call-page *, .call-page *::before, .call-page *::after { box-sizing:border-box; }
-    .call-page .call-layout { display:block; width:100%; margin:0; padding:0; background:none; border:0; border-radius:0; box-shadow:none; font-family:"Inter",sans-serif; }
-    .call-page .call-hero { margin:0 0 28px; padding:0 0 40px; border-bottom:4px solid #ffcc00; }
-    .call-page .call-programme-logo { display:block; width:min(100%,540px); height:auto; margin:0 0 28px; }
-    .call-page .call-hero .call-button { margin:6px 0 0; }
-    .call-page .call-hero h1 { font-family:"Merriweather",serif; font-size:clamp(2.4rem,5.5vw,4.6rem); line-height:1.12; letter-spacing:-.045em; max-width:950px; margin:0 0 24px; color:#003399; }
-    .call-page .call-subtitle { font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.55; margin:0 0 24px; max-width:780px; }
-    .call-page .call-meta { font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; margin:0 0 18px; }
-    .call-page .call-nav { font-size:.85rem; line-height:2.5; padding:0 0 28px; margin:0 0 12px; border-bottom:1px solid rgba(0,51,153,.18); }
-    .call-page .call-nav a { color:inherit; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:3px; white-space:nowrap; }
-    .call-page .call-content { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:72px; row-gap:0; }
-    .call-page .article-section { min-width:0; margin:0; padding:36px 0; border-bottom:1px solid rgba(0,51,153,.18); scroll-margin-top:100px; }
-    .call-page .article-section h3 { font-family:"Merriweather",serif; font-size:1.45rem; line-height:1.35; margin:0 0 22px; }
-    .call-page p,.call-page li { font-size:1rem; line-height:1.8; }
-    .call-page p { margin:0 0 16px; }
-    .call-page p:last-child { margin-bottom:0; }
-    .call-page ul,.call-page ol { padding-left:1.3rem; margin:0 0 20px; }
-    .call-page li { padding-left:5px; margin-bottom:12px; }
-    .call-page li::marker { color:#003399; font-weight:800; }
-    .call-page #tema { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:64px; }
-    .call-page #tema h3 { grid-row:1 / 5; font-size:1.8rem; max-width:300px; }
-    .call-page #tema p { grid-column:2; }
-    .call-page #candidatura { grid-column:1 / -1; }
-    .call-page #articolo { grid-column:1 / -1; }
-    .call-page #articolo ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 40px; padding-left:1.4rem; margin-top:28px; }
-    .call-page #articolo li { padding:0 12px 0 4px; }
-    .call-page #criteri { grid-column:1 / -1; max-width:850px; border-bottom:0; }
-    .call-page .call-note { padding:18px 0 18px 22px; border-left:3px solid #ffcc00; margin-top:24px; }
-    .call-page .call-note p { margin-top:8px; }
-    .call-page #invio { margin-top:24px; padding:32px 0; border-top:4px solid #ffcc00; border-bottom:0; border-left:0; max-width:none; }
-    .call-page #invio p { max-width:850px; }
-    .call-page .call-button { display:inline-block; background:#003399; color:#fff; border-radius:5px; padding:14px 24px; text-decoration:none; margin:12px 0 20px; font-weight:600; }
-    .call-page .call-credit { margin-top:32px; font-size:.8rem; opacity:.7; }
-    .call-page a:focus-visible { outline:3px solid #ffcc00; outline-offset:5px; }
-    @media(max-width:800px) {
-      #main.call-page { padding:36px 22px 56px; }
-      .call-page .call-content { grid-template-columns:minmax(0,1fr); }
-      .call-page #tema { display:block; }
-      .call-page #tema h3 { max-width:none; }
-      .call-page #articolo ol { grid-template-columns:minmax(0,1fr); gap:12px; }
-      .call-page .article-section { padding:28px 0; }
-      .call-page .call-hero { padding-bottom:28px; }
+    #main.call-page {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: clamp(1.75rem, 3.8vw, 3.25rem) clamp(1.125rem, 4vw, 2.5rem) 4rem;
+      text-align: left;
+    }
+
+    .call-page .call-hero {
+      padding-bottom: 1.75rem;
+    }
+
+    .call-page .call-programme-logo {
+      display: block;
+      width: min(100%, clamp(280px, 33vw, 390px));
+      height: auto;
+      margin-bottom: 1.125rem;
+    }
+
+    .call-page .call-meta {
+      margin: 0 0 .45rem;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .call-page .call-hero h1 {
+      max-width: 20ch;
+      margin: 0 0 .875rem;
+      color: var(--brand);
+      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+      line-height: 1.12;
+    }
+
+    .call-page .call-hero h1::after,
+    .call-page .article-section h3::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      margin-top: .65rem;
+      background: var(--accent);
+    }
+
+    .call-page .call-subtitle {
+      max-width: 60ch;
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      line-height: 1.55;
+    }
+
+    .call-page .call-button {
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    .call-page .call-nav {
+      padding-block: 1.125rem;
+      border-block: 1px solid var(--line);
+    }
+
+    .call-page .call-nav-label {
+      display: block;
+      margin-bottom: .65rem;
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 800;
+    }
+
+    .call-page .call-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .call-page .call-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: .5rem .85rem;
+      border: 1px solid #becce0;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--brand);
+      font-size: .875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .call-page .call-nav a:hover {
+      border-color: var(--brand);
+      background: #f3f6fb;
+    }
+
+    .call-page .call-nav a:active {
+      background: #e6eefb;
+    }
+
+    .call-page a:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+    }
+
+    .call-page .call-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(1rem, 3vw, 2rem);
+    }
+
+    .call-page .article-section {
+      grid-column: 1 / -1;
+      min-width: 0;
+      margin: 0;
+      padding-block: clamp(1.6rem, 3.6vw, 2.5rem);
+      border-bottom: 1px solid var(--line);
+      /* The shared sticky header is about 69px tall. */
+      scroll-margin-top: 6rem;
+    }
+
+    .call-page .article-section h3 {
+      margin: 0 0 1.125rem;
+      color: var(--brand);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.32;
+    }
+
+    .call-page .article-section :is(p, li) {
+      line-height: 1.75;
+    }
+
+    .call-page .article-section p {
+      max-width: 75ch;
+      margin: 0 0 .9rem;
+    }
+
+    .call-page .article-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .call-page .article-section :is(ul, ol) {
+      margin: 0 0 1rem;
+      padding-left: 1.4rem;
+    }
+
+    .call-page .article-section li + li {
+      margin-top: .65rem;
+    }
+
+    .call-page .article-section li::marker {
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    .call-page #tema {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
+      border: 0;
+    }
+
+    .call-page #tema h3 {
+      grid-row: 1 / span 4;
+    }
+
+    .call-page #tema p {
+      grid-column: 2;
+    }
+
+    .call-page #tema p:last-child {
+      padding: .8rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+    }
+
+    .call-page :is(#destinatari, #argomenti) {
+      grid-column: auto;
+      padding: clamp(1rem, 2.4vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .call-page #argomenti ul {
+      margin-bottom: .875rem;
+    }
+
+    .call-page #candidatura ol {
+      max-width: 75ch;
+    }
+
+    .call-page #articolo ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      margin-block: 1rem 1.25rem;
+      padding: 0;
+      counter-reset: editorial-step;
+    }
+
+    .call-page #articolo ol > li {
+      position: relative;
+      margin: 0;
+      padding: .85rem .95rem .95rem 3.15rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      counter-increment: editorial-step;
+    }
+
+    .call-page #articolo ol > li::marker {
+      content: "";
+    }
+
+    .call-page #articolo ol > li::before {
+      position: absolute;
+      top: .85rem;
+      left: .85rem;
+      display: grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 800;
+      content: counter(editorial-step);
+      content: counter(editorial-step) / "";
+    }
+
+    .call-page #articolo ol strong {
+      display: block;
+      margin-bottom: .18rem;
+      color: var(--brand);
+    }
+
+    .call-page #criteri {
+      border-bottom: 0;
+    }
+
+    .call-page #invio {
+      padding: clamp(1.125rem, 3vw, 1.875rem);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .call-page #invio strong {
+      overflow-wrap: anywhere;
+    }
+
+    .call-page .call-credit {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 960px) {
+      .call-page #articolo ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .call-page .call-content,
+      .call-page #articolo ol {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .call-page #tema {
+        display: block;
+      }
+
+      .call-page #argomenti {
+        margin-top: .875rem;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .call-page ~ .site-footer .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:has(.call-page) {
+        scroll-behavior: smooth;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .call-page .call-button {
+        transition: none;
+      }
+
+      .call-page .call-button:active {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -177,17 +438,24 @@ if (!function_exists('tpl_article_e')) {
         <p class="call-subtitle">
           <?php echo tpl_article_e('subtitle'); ?>
         </p>
-        <a class="call-button" href="#invio"><?php echo tpl_article_e('hero_cta'); ?></a>
+        <a class="btn btn-primary call-button" href="#invio"><?php echo tpl_article_e('hero_cta'); ?></a>
       </header>
 
-      <nav class="call-nav" aria-label="<?php echo tpl_article_e('nav'); ?>"><?php echo tpl_article_t('links'); ?></nav>
+      <nav class="call-nav" aria-labelledby="call-nav-label">
+        <span class="call-nav-label" id="call-nav-label"><?php echo tpl_article_e('nav'); ?></span>
+        <ul class="call-nav-list">
+          <?php foreach (tpl_article_t('links') as $section_id => $label): ?>
+            <li><a href="#<?php echo tpl_article_h($section_id); ?>"><?php echo tpl_article_h($label); ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
       <div class="call-content">
         <?php echo tpl_article_t('body'); ?>
       </div>
       <section class="article-section call-note" id="invio">
         <h3><?php echo tpl_article_e('contact_title'); ?></h3>
         <p><?php echo tpl_article_e('contact'); ?> <strong><?php echo tpl_article_h($CALL_EMAIL); ?></strong></p>
-        <a class="call-button" href="<?php echo tpl_article_h('mailto:' . $CALL_EMAIL . '?subject=' . rawurlencode(tpl_article_t('subject'))); ?>"><?php echo tpl_article_e('send'); ?></a>
+        <a class="btn btn-primary call-button" href="<?php echo tpl_article_h('mailto:' . $CALL_EMAIL . '?subject=' . rawurlencode(tpl_article_t('subject'))); ?>"><?php echo tpl_article_e('send'); ?></a>
       </section>
 
       <?php if (tpl_article_t('author') !== ''): ?>
