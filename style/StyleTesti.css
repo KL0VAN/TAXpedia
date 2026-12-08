@@ -497,6 +497,19 @@ h1,h2,h3,.logo-text{font-family:"Merriweather", Georgia, "Times New Roman", seri
   color: var(--ink);
 }
 
+.article-byline .article-byline-name {
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+}
+.article-byline a.article-byline-name:hover {
+  background-color: #edf3fc;
+}
+.article-byline a.article-byline-name:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 /* Mobile tweaks */
 @media (max-width: 600px){
   .glossario-az{ top: 68px; }

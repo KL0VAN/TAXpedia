@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../article_helpers.php';
 
 $GA_LANG = function_exists('tp_lang') ? tp_lang() : 'it';
 
@@ -40,7 +41,6 @@ $GA_I18N = array(
     'ggr' => 'GGR',
     'market' => 'Tipologia di mercato',
     'table_note' => '*viene incluso anche il Regno Unito anche se non appartenente all’Unione Europea. I dati riportati sono tutti in Euro convertiti per Svezia e Regno Unito',
-    'author' => 'A cura di <a href="/aboutus/team/francesca-ricciuti.php?lang=it" style="text-decoration: underline;">Francesca Ricciuti</a>',
     'sources_label' => 'Fonti citate nel testo:',
     'sources_detail' => 'Nomisma in collaborazione con Novomatic Italia; Agenzia delle Dogane e dei Monopoli.',
   ),
@@ -80,7 +80,6 @@ $GA_I18N = array(
     'ggr' => 'GGR',
     'market' => 'Market type',
     'table_note' => '*The United Kingdom is also included, although it is not a member of the European Union. All figures are in euros, with Swedish and UK figures converted.',
-    'author' => 'By <a href="/aboutus/team/francesca-ricciuti.php?lang=en" style="text-decoration: underline;">Francesca Ricciuti</a>',
     'sources_label' => 'Sources mentioned in the text:',
     'sources_detail' => 'Nomisma in collaboration with Novomatic Italia; Customs and Monopolies Agency.',
   ),
@@ -150,7 +149,7 @@ if (!function_exists('ga_e')) {
   <main class="container gambling-article-page" id="main">
     <section class="feature feature--large" style="margin:4rem auto; max-width:720px; text-align:left;">
       <h2 class="section-title" align="center"><?php echo ga_e('h2'); ?></h2>
-      <p align="center"><small><?php echo ga_e('updated'); ?></small></p>
+      <p align="center"><small><?php echo tp_article_byline('article_italia_gioco_azzardophp', tp_lang()); ?><?php echo ga_e('updated'); ?></small></p>
       <p><?php echo ga_e('p1'); ?></p>
       <p><?php echo ga_e('p2'); ?></p>
       <figure style="margin:1.25rem 0;">
@@ -211,7 +210,6 @@ if (!function_exists('ga_e')) {
       </div>
       <p><small><?php echo ga_e('table_note'); ?></small></p>
       <p><?php echo ga_e('p17'); ?></p>
-      <p><?php echo ga_t('author'); ?></p>
     </section>
     <p align="center"><?php echo ga_e('sources_label'); ?><br><?php echo ga_e('sources_detail'); ?></p>
   </main>

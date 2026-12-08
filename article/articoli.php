@@ -47,9 +47,6 @@ uasort($country_options, static function (array $a, array $b) use ($tp_lang): in
 
       <form class="posts-controls" method="get" action="/article/articoli.php" role="search" aria-label="<?php echo $__h($__t('Filtri articoli', 'Article filters')); ?>">
         <input type="hidden" name="lang" value="<?php echo $__h($tp_lang); ?>">
-        <?php if ($filters['authors'] !== ''): ?>
-        <input type="hidden" name="authors" value="<?php echo $__h($filters['authors']); ?>">
-        <?php endif; ?>
         <div class="posts-controls-row">
           <div class="posts-search">
             <label for="postSearch"><?php echo $__h($__t('Cerca', 'Search')); ?></label>
@@ -81,6 +78,16 @@ uasort($country_options, static function (array $a, array $b) use ($tp_lang): in
               <?php foreach (tp_article_types() as $type_id => $labels): ?>
               <option value="<?php echo $__h($type_id); ?>"<?php echo $filters['type'] === $type_id ? ' selected' : ''; ?>><?php echo $__h($labels[$tp_lang]); ?></option>
               <?php endforeach; ?>
+            </select>
+          </div>
+          <div class="posts-select">
+            <label for="authorSelect"><?php echo $__h($__t('Autore', 'Author')); ?></label>
+            <select id="authorSelect" name="authors">
+              <option value=""><?php echo $__h($__t('Tutti gli autori', 'All authors')); ?></option>
+              <?php foreach (tp_article_authors() as $author_id => $author_name): ?>
+              <option value="<?php echo $__h($author_id); ?>"<?php echo $filters['authors'] === $author_id ? ' selected' : ''; ?>><?php echo $__h($author_name); ?></option>
+              <?php endforeach; ?>
+              <option value="other-authors"<?php echo $filters['authors'] === 'other-authors' ? ' selected' : ''; ?>><?php echo $__h($__t('Altri autori', 'Other authors')); ?></option>
             </select>
           </div>
         </div>

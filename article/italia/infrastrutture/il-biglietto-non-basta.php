@@ -4,6 +4,7 @@ if (!is_file($i18nPath)) {
   $i18nPath = __DIR__ . '/../../../i18n/i18n.php';
 }
 require_once $i18nPath;
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('tpl_article_get_lang')) {
   function tpl_article_get_lang() {
@@ -37,7 +38,6 @@ $TPL_ARTICLE_I18N = array(
     'h2' => 'Il biglietto non basta: chi paga davvero il trasporto pubblico?',
     'subtitle' => 'Dal Fondo nazionale TPL ai biglietti dei passeggeri: seguiamo il percorso delle risorse che finanziano autobus, tram e metropolitane, con un focus sul caso di Milano.',
     'updated' => 'Ultimo aggiornamento: 5 ottobre 2026',
-    'author' => 'A cura di <a href="/aboutus/team/francesco-calabrese-vallino.php?lang=it" style="text-decoration: underline;">Francesco Calabrese Vallino</a>',
     'sources' => 'Fonti',
     'sources_aria' => 'Fonti dell’articolo',
     'table_caption' => 'Costo del biglietto singolo e quota dei costi coperta dalla bigliettazione',
@@ -142,7 +142,6 @@ HTML,
     'h2' => 'A Ticket Is Not Enough: Who Really Pays for Public Transport?',
     'subtitle' => 'From the National Public Transport Fund to passenger fares: we follow the flow of money financing buses, trams and metro systems, with a focus on Milan.',
     'updated' => 'Last updated: 5 October 2026',
-    'author' => 'By <a href="/aboutus/team/francesco-calabrese-vallino.php?lang=en" style="text-decoration: underline;">Francesco Calabrese Vallino</a>',
     'sources' => 'Sources',
     'sources_aria' => 'Article sources',
     'table_caption' => 'Single-ticket price and share of costs covered by fare revenue',
@@ -482,15 +481,12 @@ if (!function_exists('tpl_article_e')) {
           <?php echo tpl_article_e('subtitle'); ?>
         </p>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo tpl_article_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_il_biglietto_non_bastaphp', tp_lang()); ?><?php echo tpl_article_e('updated'); ?></small>
         </p>
       </header>
 
       <?php echo tpl_article_t('body'); ?>
 
-      <?php if (tpl_article_t('author') !== ''): ?>
-        <p><?php echo tpl_article_t('author'); ?></p>
-      <?php endif; ?>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

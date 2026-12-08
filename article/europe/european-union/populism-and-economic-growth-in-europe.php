@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../i18n/i18n.php';
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('ponte_get_lang')) {
   function ponte_get_lang() {
@@ -41,7 +42,6 @@ $PONTE_I18N = array(
     'p5' => 'Ma consideriamo casi sia a sinistra che a destra in cui questo è accaduto e in cui non è accaduto. In Italia, per esempio, c’è una forte pressione populista, con un governo chiaramente di questa matrice rimasto al potere per 2 anni (Lega/M5S), ma vi sono forti vincoli istituzionali legati all’UE e una Costituzione più strutturata. Di conseguenza, la rottura con l’establishment e il collasso economico non si sono verificati: però non c’è stata nemmeno una crescita. Invece, in Ungheria, dopo Fidesz, il partito di Viktor Orbán è rimasto al potere tra il 2010 e il 2026; la pressione populista, a causa di salvaguardie e meccanismi di difesa più deboli, ha avuto un impatto più marcato: infatti, la crescita iniziale, sull’onda ottimistica, è stata positiva, ma dal 2020 in poi si sono alternati recessione e crescita stagnante. E anche lo spread, a supporto della teoria esposta in precedenza, è aumentato. Per fare un confronto, il Bund tedesco è preso come punto di riferimento a spread 0. In Italia, è passato da circa 100-200 nel 2020 a essere sotto i 100 ora. In Ungheria, invece, da 100 a 450. Di conseguenza, il rischio finanziario ha chiaramente un legame con il tipo di governo, populista o meno, anche se i meccanismi di salvaguardia nazionale e il legame con l’UE hanno altresì un impatto.',
     'p6' => 'Consideriamo ora, invece, la Spagna e la Finlandia, con due governi, rispettivamente di centrosinistra e centrodestra, ma di stampo più tradizionale, non populista. La Spagna ha registrato una crescita maggiore (2-3,5%) con uno spread compreso tra 90 e 110, mentre la Finlandia ha registrato una crescita più bassa (0-1%) con uno spread compreso tra 20 e 40. Sembra quindi che la soluzione proposta dai partiti populisti, quella di cambiare semplicemente l’establishment, non abbia ancora riscontro nei fatti e non comporti un’immediata crescita, poiché le istituzioni e il contesto macroeconomico restano gli elementi più rilevanti e gli esperimenti populisti sono stati, per il momento, in gran parte fallimentari.',
 
-    'author' => 'A cura di <a href="/aboutus/team/tommaso-prever.php?lang=it" style="text-decoration: underline;">Tommaso Prever</a>',
 
     'sources' => 'Fonti',
     'src1' => '',
@@ -63,7 +63,6 @@ $PONTE_I18N = array(
     'p5' => 'But let us consider cases both on the left and on the right in which this has happened and in which it has not. In Italy, for example, there is strong populist pressure, with a government clearly belonging to this tradition that remained in power for two years, Lega/Five Star Movement, but there are strong institutional constraints linked to the EU and a more structured Constitution. As a result, the break with the establishment and economic collapse did not occur; however, there was no growth either. In Hungary, instead, after Fidesz, Viktor Orbán’s party remained in power between 2010 and 2026; populist pressure, due to weaker safeguards and defense mechanisms, had a more marked impact: indeed, initial growth, on the wave of optimism, was positive, but from 2020 onward recession and stagnant growth alternated. And the spread, supporting the theory outlined above, also increased. For comparison, the German Bund is taken as the benchmark with a spread of 0. In Italy, it went from around 100–200 in 2020 to below 100 today. In Hungary, instead, from 100 to 450. Consequently, financial risk clearly has a connection with the type of government, populist or not, although national safeguards and the connection with the EU also have an impact.',
     'p6' => 'Let us now consider Spain and Finland, with two governments, respectively centre-left and centre-right, but of a more traditional, non-populist nature. Spain recorded higher growth, between 2% and 3.5%, with a spread between 90 and 110, while Finland recorded lower growth, between 0% and 1%, with a spread between 20 and 40. It therefore seems that the solution proposed by populist parties, namely simply changing the establishment, has not yet been confirmed by the facts and does not lead to immediate growth, since institutions and the macroeconomic context remain the most relevant elements, and populist experiments have so far largely failed.',
     
-    'author' => 'By <a href="/aboutus/team/tommaso-prever.php?lang=en" style="text-decoration: underline;">Tommaso Prever</a>',
 
     'sources' => 'Sources',
     'src1' => '',
@@ -112,7 +111,7 @@ if (!function_exists('ponte_e')) {
           <?php echo ponte_e('subtitle'); ?>
         </p>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo ponte_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_populism_and_economic_growth_in_europephp', tp_lang()); ?><?php echo ponte_e('updated'); ?></small>
         </p>
       </header>
 
@@ -123,7 +122,6 @@ if (!function_exists('ponte_e')) {
       <p><?php echo ponte_e('p5'); ?></p>
       <p><?php echo ponte_e('p6'); ?></p>
 
-      <p><?php echo ponte_t('author'); ?></p>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

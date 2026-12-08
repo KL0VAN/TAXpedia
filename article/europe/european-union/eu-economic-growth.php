@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../i18n/i18n.php';
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('ponte_get_lang')) {
   function ponte_get_lang() {
@@ -41,7 +42,6 @@ $PONTE_I18N = array(
     'p5' => 'Le divergenze tra il caso cinese e quello americano risiedono nel fatto che la Cina sta raggiungendo l’apice della sua crescita, mentre l’America è in una fase di naturale discesa, pur sempre abbastanza positiva. Perché, invece, l’Europa registra una stagnazione pressoché continua? Le due principali spiegazioni possono essere di natura strutturale o politica. Il neo-funzionalismo, teoria molto apprezzata negli anni ’60 e ’70, spinge verso la seconda risposta: una maggiore integrazione europea potrebbe favorire una crescita più coesa. Una differenza così grande tra le aree europee non spinge affatto verso un piano di coesione e unione, perché gli stati più ricchi esigeranno sempre condizioni più favorevoli e non eguali. Una maggiore coesione e unione economica rafforzerebbero, però, tutti gli stati membri e, di conseguenza, favorirebbero una collaborazione politica più forte e una maggiore velocità decisionale. Questo potrebbe essere ciò di cui ha bisogno l’Unione Europea, che, oltre al rallentamento nella crescita, deve affrontare anche la diffusione di partiti populisti e nazionalisti che ne minacciano la struttura e le politiche economiche unitarie. <br>Una seconda motivazione è invece di natura strutturale: da un punto di vista tecnologico, i progressi cinesi e americani sono superiori a quelli europei; la struttura economica del Vecchio Continente è più arretrata e la produttività è inferiore per cause esterne e, di conseguenza, la crescita economica è naturalmente inferiore. Inoltre, la demografia gioca un ruolo chiave, poiché l’Europa registra una crescita solo del +0,2/0,3%, mentre gli Stati Uniti registrano una crescita del +1% (per via dell’immigrazione). La Cina è in leggero ribasso (-0,1%), ma, vista la popolazione che ammonta già a oltre il triplo di quella europea e al quadruplo di quella americana, ciò non implica automaticamente una crescita pro capite.',
     'p6' => 'Sebbene la situazione, a questo punto, sembri destinata a un ruolo sempre più marginale, l’Unione ha un grande vantaggio rispetto agli altri due stati: la presenza della democrazia più sana e strutturata al mondo. Secondo V-dem, istituto di ricerca sulla qualità della democrazia, l’UE ha una media compresa tra 0,85 e 0,9 (dove 1 rappresenta la democrazia perfettamente sana), gli USA intorno allo 0,6 e la Cina 0,05. E forse il motivo alla base della rischiosa situazione in cui si trova l’Unione europea tra la bassa crescita e la stagnazione è la mancata capacità di sfruttare questo vantaggio, dovuta alla carenza di coesione a livello strutturale e decisionale che, vista la lentezza e le difficoltà nel prendere decisioni, la fa rimanere indietro sul piano economico, nonostante una democrazia considerata più sana.',
 
-    'author' => 'A cura di <a href="/aboutus/team/tommaso-prever.php?lang=it" style="text-decoration: underline;">Tommaso Prever</a>',
 
     'sources' => 'Fonti',
     'src1' => '',
@@ -63,7 +63,6 @@ $PONTE_I18N = array(
     'p5' => 'The differences between the Chinese and American cases lie in the fact that China is reaching the peak of its growth, while the United States is in a phase of natural decline, although still relatively positive. Why, then, is Europe experiencing almost continuous stagnation? The two main explanations may be structural or political. Neo-functionalism, a theory widely appreciated in the 1960s and 1970s, points towards the second answer: greater European integration could foster more cohesive growth. Such a large difference between European areas does not encourage a plan of cohesion and union, because richer states will always demand more favourable, rather than equal, conditions. However, greater cohesion and economic union would strengthen all Member States and, consequently, promote stronger political cooperation and faster decision-making. This could be what the European Union needs, as it faces not only slowing growth, but also the spread of populist and nationalist parties that threaten its structure and common economic policies. <br>A second explanation is structural in nature: from a technological point of view, Chinese and American progress is greater than European progress; the economic structure of the Old Continent is more backward and productivity is lower due to external causes. As a result, economic growth is naturally weaker. Demography also plays a key role, since Europe records growth of only +0.2/0.3%, while the United States records +1% growth, mainly because of immigration. China is in slight decline (-0.1%), but given that its population is already more than three times that of Europe and four times that of the United States, this does not automatically imply per capita growth.',
     'p6' => 'Although the situation, at this point, seems to point towards an increasingly marginal role, the Union has one major advantage over the other two states: the presence of the healthiest and most structured democracy in the world. According to V-Dem, a research institute on the quality of democracy, the EU has an average score between 0.85 and 0.9, where 1 represents a perfectly healthy democracy; the United States stands at around 0.6; and China at 0.05. Perhaps the reason behind the risky situation in which the European Union finds itself, between low growth and stagnation, is its inability to make use of this advantage. This is due to a lack of cohesion at the structural and decision-making level, which, given the slowness and difficulty of taking decisions, leaves it behind economically, despite being considered a healthier democracy.',
 
-    'author' => 'By <a href="/aboutus/team/tommaso-prever.php?lang=en" style="text-decoration: underline;">Tommaso Prever</a>',
 
     'sources' => 'Sources',
     'src1' => '',
@@ -112,7 +111,7 @@ if (!function_exists('ponte_e')) {
           <?php echo ponte_e('subtitle'); ?>
         </p>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo ponte_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_europe_europeanunion_eueconomicgrowthphp', tp_lang()); ?><?php echo ponte_e('updated'); ?></small>
         </p>
       </header>
 
@@ -124,7 +123,6 @@ if (!function_exists('ponte_e')) {
       <p><?php echo ponte_t('p5'); ?></p>
       <p><?php echo ponte_e('p6'); ?></p>
 
-      <p style="color: black;"><?php echo ponte_t('author'); ?></p>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

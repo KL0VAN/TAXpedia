@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../article_helpers.php';
 /**
  * i18n LOCALE (IT/EN) — solo per questa pagina (costo_regionali.php)
  * - Lingua da cookie tp_lang (fallback IT); ?lang= ha priorità
@@ -62,7 +63,6 @@ $CR_I18N = array(
     'h3_method'      => 'Come abbiamo calcolato questi dati',
     'p_method'       => 'Le spese totali sono basate su dati ufficiali dove disponibili e su stime per le restanti regioni, calcolate in proporzione al numero di sezioni elettorali. Gli importi sono arrotondati e potrebbero differire dai consuntivi che saranno pubblicati successivamente.',
 
-    'author'         => 'A cura di <a href="/aboutus/team/francesco-calabrese-vallino.php" style="text-decoration: underline;">Francesco Calabrese Vallino</a>.',
 
     'collab'         => 'Articolo realizzato in collaborazione con',
   ),
@@ -118,7 +118,6 @@ $CR_I18N = array(
     'h3_method'      => 'How we calculated these figures',
     'p_method'       => 'Total expenses are based on official data where available and on estimates for the remaining regions, calculated in proportion to the number of polling stations. Amounts are rounded and may differ from the final outturn figures that will be published later.',
 
-    'author'         => 'Written by <a href="/aboutus/team/francesco-calabrese-vallino.php" style="text-decoration: underline;">Francesco Calabrese Vallino</a>.',
 
     'collab'         => 'Article produced in collaboration with',
   ),
@@ -163,7 +162,7 @@ if (!function_exists('cr_e')) {
     <section class="feature feature--large" style="margin:4rem auto; max-width:720px; text-align:left;">
       <h2 class="section-title"><?php echo cr_e('h2'); ?></h2>
       <h3><?php echo cr_e('h3_stima'); ?></h3>
-      <p><small><?php echo cr_e('last_update'); ?></small></p>
+      <p><small><?php echo tp_article_byline('article_italia_costo_regionaliphp', tp_lang()); ?><?php echo cr_e('last_update'); ?></small></p>
       <p><?php echo cr_e('p_intro'); ?></p>
       <h3><?php echo cr_e('h3_comp'); ?></h3>
       <h4><?php echo cr_e('h4_staff'); ?></h4>
@@ -198,7 +197,6 @@ if (!function_exists('cr_e')) {
       <p><?php echo cr_e('p_pays'); ?></p>
       <h3><?php echo cr_e('h3_method'); ?></h3>
       <p><?php echo cr_e('p_method'); ?></p>
-      <p><?php echo cr_t('author'); ?></p>
     </section>
       <p align="center"><?php echo cr_e('collab'); ?></p>
       <figure align="center">

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../i18n/i18n.php';
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('ponte_get_lang')) {
   function ponte_get_lang() {
@@ -41,7 +42,6 @@ $PONTE_I18N = array(
     'updated' => 'Ultimo aggiornamento: 1 ottobre 2026',
 
 
-    'author' => 'A cura di <a href="/aboutus/team/tommaso-prever.php?lang=it" style="text-decoration: underline;">Tommaso Prever</a>',
     'collab' => 'Articolo realizzato in collaborazione con',
     'partner_alt' => 'Gioventù Federalista Europea',
 
@@ -64,7 +64,6 @@ $PONTE_I18N = array(
     'p5' => 'Two further elements should be added. First, unanimity is required in the Council of the European Union on fundamental issues such as foreign policy, defence and EU enlargement. This makes a coordinated response difficult because vetoes on these and other strategic issues can obstruct concrete and effective positions. Second, the European Union was built for another world and another era, when European states could afford not to be united, relying for example on their partnership with the United States. Today the situation is different: between a United States pursuing an economically isolationist policy while remaining interventionist beyond its borders, China’s continuing economic growth, Russia increasingly close to Europe’s western borders and the other BRICS countries becoming more united and cohesive, the need for greater economic and political unity has rarely appeared so urgent. The cost of disunity therefore risks being not only economic but existential. Draghi has argued that, unless Europe moves from a confederation towards a federation, the price could be permanent economic stagnation and political irrelevance. Europe’s challenge would then be facing, for the first time, the prospect of becoming increasingly marginal in global affairs.',
     'updated' => 'Last updated: 1 October 2026',
 
-    'author' => 'By <a href="/aboutus/team/tommaso-prever.php?lang=en" style="text-decoration: underline;">Tommaso Prever</a>',
     'collab' => 'Article produced in collaboration with',
     'sources' => 'Sources',
   ),
@@ -152,7 +151,7 @@ if (!function_exists('ponte_article_text')) {
           <?php echo ponte_e('subtitle'); ?>
         </p>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo ponte_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_the_cost_of_a_divided_europephp', tp_lang()); ?><?php echo ponte_e('updated'); ?></small>
         </p>
       </header>
 
@@ -162,7 +161,6 @@ if (!function_exists('ponte_article_text')) {
       <p><?php echo ponte_article_text('p4'); ?></p>
       <p><?php echo ponte_article_text('p5'); ?></p>
 
-      <p><?php echo ponte_t('author'); ?></p>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

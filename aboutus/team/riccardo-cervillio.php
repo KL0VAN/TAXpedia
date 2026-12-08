@@ -5,6 +5,7 @@
  */
 
 require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../../article/article_helpers.php';
 
 if (!isset($FP_SUPPORTED)) $FP_SUPPORTED = array('it', 'en');
 
@@ -35,6 +36,9 @@ $FP_I18N = array(
     'links_h2'    => "Link personali",
     'linkedin'    => "LinkedIn",
     'instagram'   => "Instagram",
+    'articles_h2' => 'Articoli pubblicati',
+    'articles_intro' => 'Gli articoli e i contributi pubblicati da Riccardo Francesco Cervillio su TAXpedia.',
+    'articles_empty' => 'Nessun articolo pubblicato per ora.',
   ),
 
   'en' => array(
@@ -60,6 +64,9 @@ $FP_I18N = array(
     'links_h2'    => "Personal links",
     'linkedin'    => "LinkedIn",
     'instagram'   => "Instagram",
+    'articles_h2' => 'Published articles',
+    'articles_intro' => 'Articles and contributions published by Riccardo Francesco Cervillio on TAXpedia.',
+    'articles_empty' => 'No articles published yet.',
   ),
 );
 
@@ -81,6 +88,13 @@ if (!function_exists('fp_e')) {
     return htmlspecialchars(fp_t($key), ENT_QUOTES, 'UTF-8');
   }
 }
+$profile_article_lang = $FP_LANG;
+$profile_article_empty = fp_t('articles_empty');
+$profile_article_cards = array_slice(
+  tp_article_select(tp_article_registry(), tp_article_filters(['authors' => 'riccardo-cervillio']), $profile_article_lang),
+  0,
+  6
+);
 ?>
 <!doctype html>
 <html lang="<?php echo htmlspecialchars($FP_LANG, ENT_QUOTES, 'UTF-8'); ?>">
@@ -94,6 +108,7 @@ if (!function_exists('fp_e')) {
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styleIndex.css" />
   <link rel="stylesheet" href="../AboutUs.css?v=<?php echo filemtime(__DIR__ . '/../AboutUs.css'); ?>" />
+  <link rel="stylesheet" href="/article/stylearticoli.css" />
 
   <style>
     .founder-profile {
@@ -242,6 +257,23 @@ if (!function_exists('fp_e')) {
       line-height: 1.55;
     }
 
+    .profile-articles {
+      margin-top: 1.25rem;
+    }
+
+    .profile-all-articles {
+      display: inline-flex;
+      margin-top: 1rem;
+      color: var(--brand);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .profile-all-articles:hover,
+    .profile-all-articles:focus-visible {
+      text-decoration: underline;
+    }
+
     @media (max-width: 780px) {
       .profile-hero,
       .profile-content {
@@ -318,6 +350,11 @@ if (!function_exists('fp_e')) {
           </dl>
         </section>
       </div>
+      <section class="profile-section profile-articles" aria-labelledby="articles-heading">
+        <h2 id="articles-heading"><?php echo fp_e('articles_h2'); ?></h2>
+        <p><?php echo fp_e('articles_intro'); ?></p>
+        <?php require __DIR__ . '/../../partials/profile-articles.php'; ?>
+      </section>
     </article>
   </main>
 

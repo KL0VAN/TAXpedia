@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../i18n/i18n.php';
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('ponte_get_lang')) {
   function ponte_get_lang() {
@@ -41,7 +42,6 @@ $PONTE_I18N = array(
     'read' => 'Leggi anche: ',
     'article' => 'Italia: Istruzione e Ricerca',
 
-    'author' => 'A cura di <a href="/aboutus/team/ottilia-ogliari.php?lang=it" style="text-decoration: underline;">Ottilia Ogliari</a>',
 
     'sources' => 'Fonti',
     'src1' => '',
@@ -67,7 +67,6 @@ $PONTE_I18N = array(
     'read' => 'Read also: ',
     'article' => 'Italy: Education and Research',
 
-    'author' => 'Edited by <a href="/aboutus/team/ottilia-ogliari.php?lang=en" style="text-decoration: underline;">Ottilia Ogliari</a>',
 
     'sources' => 'Sources',
     'src1' => '',
@@ -163,7 +162,7 @@ if (!function_exists('ponte_e')) {
           <?php echo ponte_e('subtitle'); ?>
         </h2>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo ponte_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_italia_istruzione_ricercaphp', tp_lang()); ?><?php echo ponte_e('updated'); ?></small>
         </p>
       </header>
 
@@ -177,7 +176,6 @@ if (!function_exists('ponte_e')) {
       <p style="text-align:center;"><?php echo ponte_e('read'); ?><a href="/article/italia/istruzione_ricerca.php" style="text-decoration: underline;"><?php echo ponte_e('article'); ?></a></p>
       <p><?php echo ponte_e('p3'); ?></p>
 
-      <p><?php echo ponte_t('author'); ?></p>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

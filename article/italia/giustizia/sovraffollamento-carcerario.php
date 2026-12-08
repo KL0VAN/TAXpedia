@@ -4,6 +4,7 @@ if (!is_file($i18nPath)) {
   $i18nPath = __DIR__ . '/../../../i18n/i18n.php';
 }
 require_once $i18nPath;
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('tpl_article_get_lang')) {
   function tpl_article_get_lang() {
@@ -37,7 +38,6 @@ $TPL_ARTICLE_I18N = array(
     'h2' => 'Perché non basta l’edilizia penitenziaria: le possibili soluzioni al sovraffollamento carcerario',
     'subtitle' => 'Il problema del sovraffollamento carcerario è sovente parte del dibattito pubblico, ma non sembra sempre chiaro come affrontarlo. Ma per capire come agire occorre prima di tutto comprendere le dimensioni e la portata della questione.',
     'updated' => '',
-    'author' => 'A cura di Lorenzo Oliva',
     'sources' => 'Fonti',
     'sources_aria' => 'Fonti dell’articolo',
     'collab' => 'Articolo realizzato in collaborazione con',
@@ -112,7 +112,6 @@ HTML,
     'h2' => 'Why building prisons is not enough: possible solutions to prison overcrowding',
     'subtitle' => 'Prison overcrowding is often part of public debate, yet how to address it is not always clear. To understand how to act, we first need to grasp the scale and scope of the issue.',
     'updated' => '',
-    'author' => 'By Lorenzo Oliva',
     'sources' => 'Sources',
     'sources_aria' => 'Article sources',
     'collab' => 'Article produced in collaboration with',
@@ -420,18 +419,13 @@ if (!function_exists('tpl_article_e')) {
         <p class="subtitle" style="margin:.25rem 0 0;">
           <?php echo tpl_article_e('subtitle'); ?>
         </p>
-        <?php if (tpl_article_t('updated') !== ''): ?>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo tpl_article_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_italia_giustizia_sovraffollamento_carcerariophp', tp_lang(), tpl_article_t('updated') !== ''); ?><?php echo tpl_article_e('updated'); ?></small>
         </p>
-        <?php endif; ?>
       </header>
 
       <?php echo tpl_article_t('body'); ?>
 
-      <?php if (tpl_article_t('author') !== ''): ?>
-        <p><?php echo tpl_article_t('author'); ?></p>
-      <?php endif; ?>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

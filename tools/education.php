@@ -23,9 +23,11 @@ if (!function_exists('itlp_h')) {
 $ITLP_I18N = array(
   'it' => array(
     'meta_title' => 'Programma Educazione Fiscale UE - TAXpedia',
-    'program-lede' => 'EU Youth Tax Literacy Program è un’iniziativa educativa di TAXpedia che rende accessibili i concetti fondamentali di tassazione e finanza pubblica, collegandoli alla cittadinanza europea e alla partecipazione democratica. Attraverso lezioni brevi e basate su fonti ufficiali, il programma aiuta i giovani a interpretare imposte su reddito e consumi, comprendere il ruolo dei contributi, e leggere in modo critico come vengono finanziati servizi e politiche pubbliche, a livello nazionale ed europeo.',
+    'program-lede' => 'EU Youth Tax Literacy Program è un’iniziativa educativa di TAXpedia che rende accessibili i concetti fondamentali di tassazione e finanza pubblica, collegandoli alla cittadinanza europea e alla partecipazione democratica.',
+    'program-overview' => 'Attraverso lezioni brevi e basate su fonti ufficiali, il programma aiuta i giovani a interpretare imposte su reddito e consumi, comprendere il ruolo dei contributi, e leggere in modo critico come vengono finanziati servizi e politiche pubbliche, a livello nazionale ed europeo.',
     'update' => 'Ultimo aggiornamento:',
-    'download' => 'Scarica le lezioni',
+    'resources' => 'Risorse didattiche',
+    'explore' => 'Esplora le lezioni',
     'download_p' => 'Ogni lezione è pensata per essere letta individualmente. Contengono definizioni, concetti essenziali e un recap finale.',
     'download_pdf' => 'Scarica il PDF',
     'download_pdf_it' => 'Scarica il PDF in italiano',
@@ -77,11 +79,13 @@ $ITLP_I18N = array(
   ),
   'en' => array(
     'meta_title' => 'EU Youth Tax Literacy Program - TAXpedia',
-    'program-lede' => 'The EU Youth Tax Literacy Program is an educational initiative by TAXpedia that makes the fundamental concepts of taxation and public finance accessible, connecting them to European citizenship and democratic participation. Through short lessons based on official sources, the program helps young people interpret income and consumption taxes, understand the role of contributions, and critically analyze how public services and policies are financed at the national and European levels.',
+    'program-lede' => 'The EU Youth Tax Literacy Program is an educational initiative by TAXpedia that makes the fundamental concepts of taxation and public finance accessible, connecting them to European citizenship and democratic participation.',
+    'program-overview' => 'Through short lessons based on official sources, the program helps young people interpret income and consumption taxes, understand the role of contributions, and critically analyze how public services and policies are financed at the national and European levels.',
     'update' => 'Last update:', 
-    'download' => 'Download the lessons',
+    'resources' => 'Educational resources',
+    'explore' => 'Explore the lessons',
     'download_p' => 'Each lesson is designed to be read individually. They contain definitions, key concepts, and a final summary.',
-    'download_pdf' => 'Download the PDF',
+    'download_pdf' => 'Download PDF',
     'download_pdf_it' => 'Download the PDF in Italian',
     'download_pdf_en' => 'Download the PDF in English',
     'soon' => 'In preparation',
@@ -146,7 +150,7 @@ if (!function_exists('itlp_e')) {
 };
 ?>
 <!doctype html>
-<html lang="<?php echo itlp_h($ITLP_LANG); ?>">
+<html class="education-document" lang="<?php echo itlp_h($ITLP_LANG); ?>">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -158,16 +162,234 @@ if (!function_exists('itlp_e')) {
   <link rel="stylesheet" href="/style/StyleTesti.css" />
 
   <style>
-    /* Program page layout (no white container box) */
-    .program-page{padding:0;margin:0;}
-    .program-hero{width:100%;height:min(150vh,620px);overflow:hidden;}
-    .program-hero img{width:100%;height:100%;object-fit:cover;display:block;}
-    .program-content{max-width:720px;margin:3rem auto 5rem;padding:0 1.25rem;text-align:left;}
-    .program-content .section-title{text-align:center;margin-top:0;}
-    .lessons{list-style:none;padding:0;display:grid;gap:1rem;margin:1.25rem 0 0;}
-    .lesson-card{border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:1rem;background:transparent;}
-    .lesson-meta{margin:0 0 .75rem;font-size:.95rem;opacity:.85;}
-    .lesson-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;}
+    @media (prefers-reduced-motion: no-preference) {
+      .education-document { scroll-behavior: smooth; }
+    }
+
+    .program-page {
+      --program-surface: #eff4fc;
+      background: #fff;
+    }
+    .program-page .program-hero {
+      padding-block: clamp(1.75rem, 4vw, 3.25rem);
+      background: var(--brand);
+      color: #fff;
+    }
+    .program-page .program-kicker {
+      margin: 0 0 .65rem;
+      color: var(--accent);
+      font-size: .8125rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .program-page .program-hero h1 {
+      margin: 0;
+      font-size: clamp(1.875rem, 4vw, 3rem);
+    }
+    .program-page .program-hero h1::after {
+      content: "";
+      display: block;
+      width: 3rem;
+      height: 3px;
+      margin-block: 1rem;
+      background: var(--accent);
+    }
+    .program-page .program-lede {
+      max-width: 74ch;
+      margin-bottom: 1.4rem;
+      color: #f1f5ff;
+    }
+    .program-page .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      min-height: 44px;
+      padding: .55rem .85rem;
+      border-radius: .55rem;
+      box-shadow: none;
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+    .program-page .program-hero .btn:focus-visible { outline-color: #fff; }
+
+    .program-page .program-content {
+      max-width: 1100px;
+      padding-block: clamp(1.75rem, 4vw, 3rem);
+    }
+    .program-page .program-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .program-page .program-header h2 {
+      color: var(--brand);
+      scroll-margin-top: 6rem;
+    }
+    .program-page .program-resources-copy,
+    .program-page .program-overview {
+      max-width: 74ch;
+      margin: 0;
+      color: var(--muted);
+    }
+    .program-page .program-overview { margin-bottom: .6rem; }
+    .program-page .program-updated {
+      margin: .25rem 0 0;
+      color: var(--muted);
+      font-size: .8125rem;
+    }
+
+    .program-page .lessons {
+      counter-reset: lesson;
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .program-page .lesson-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: .875rem;
+      background: #fff;
+    }
+    .program-page .lesson-card:not(.lesson-card--starter) { counter-increment: lesson; }
+    .program-page .lesson-cover {
+      display: flex;
+      min-height: 5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .75rem 1rem;
+      border-bottom: 1px solid var(--line);
+      border-radius: calc(.875rem - 1px) calc(.875rem - 1px) 0 0;
+      background: var(--program-surface);
+      color: var(--brand);
+    }
+    .program-page .lesson-cover::before,
+    .program-page .lesson-cover > span {
+      padding-bottom: .35rem;
+      border-bottom: 3px solid var(--accent);
+      font: 800 2rem/1 "Merriweather", Georgia, serif;
+    }
+    .program-page .lesson-card:not(.lesson-card--starter) .lesson-cover::before {
+      content: counter(lesson, decimal-leading-zero);
+    }
+    .program-page .lesson-cover > span { font-size: 1.15rem; }
+    .program-page .lesson-cover::after,
+    .program-page .lesson-download::before {
+      content: "";
+      flex: 0 0 auto;
+      background: currentColor;
+      mask: center / contain no-repeat;
+    }
+    .program-page .lesson-cover::after {
+      width: 1.5rem;
+      height: 1.5rem;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6a5 5 0 0 0-5-3H3v16h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4V3h-4a5 5 0 0 0-5 3v16'/%3E%3C/svg%3E");
+    }
+    .program-page .lesson-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .program-page .lesson-body h3 {
+      color: var(--brand);
+      font-size: 1.1875rem;
+      line-height: 1.35;
+    }
+    .program-page .lesson-description {
+      margin: 0 0 .8rem;
+      font-size: .9375rem;
+    }
+    .program-page .lesson-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .3rem .6rem;
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: .8125rem;
+    }
+    .program-page .lesson-format {
+      padding: .05rem .35rem;
+      border-radius: .25rem;
+      background: var(--program-surface);
+      color: var(--brand);
+      font-weight: 800;
+    }
+    .program-page .lesson-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem;
+      margin-top: auto;
+    }
+    .program-page .lesson-actions--bilingual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .program-page .lesson-actions--bilingual .btn {
+      gap: .3rem;
+      padding-inline: .5rem;
+      font-size: .8125rem;
+    }
+    .program-page .lesson-download {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+      text-align: center;
+    }
+    .program-page .lesson-download:hover {
+      border-color: #002875;
+      background: #002875;
+    }
+    .program-page .lesson-download::before {
+      width: 1rem;
+      height: 1rem;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E");
+    }
+    .program-page .lesson-status {
+      padding: .25rem .55rem;
+      border-radius: .25rem;
+      background: var(--program-surface);
+      color: var(--muted);
+      font-size: .8125rem;
+      font-weight: 600;
+    }
+    .program-page .program-disclaimer {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    .program-page .program-disclaimer h3 {
+      color: var(--brand);
+      font-size: 1rem;
+    }
+    .program-page .program-disclaimer p { margin: 0; }
+
+    @media (max-width: 340px) {
+      .program-page ~ .site-footer .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 40rem) {
+      .program-page .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 60rem) {
+      .program-page .lessons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .program-page .btn { transition: none; }
+      .program-page .btn:active { transform: none; }
+    }
   </style>
 
 </head>
@@ -176,193 +398,212 @@ if (!function_exists('itlp_e')) {
 
 <main id="main" class="program-page">
 
-  <section class="hero hero--eu"
-    style="position:relative; min-height:60vh; background:#0B3D91; overflow:hidden;">
-    <!-- fascia laterale -->
-    <div style="position:absolute;top:0;left:0;height:100%;width:72px;background:#FFCC00; /* colore fascia */display:flex;align-items:center;justify-content:center;" aria-hidden="true">
-      <div style="transform:rotate(-90deg);transform-origin:center;white-space:nowrap;font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; /* se vuoi */
-          font-weight:700;letter-spacing:.08em;color:#0B3D91; /* colore testo */font-size:50px;">
-        EU YOUTH
-      </div>
-    </div>
-
-    <!-- contenuto hero -->
-    <div style="text-align:center; padding-left:72px;">
-      <div class="hero-copy">
-        <h1 style="margin:0; padding-top:40px; color:#FFFFFF;">
-          EU Youth Tax Literacy Program
-        </h1>
-        <div style="margin-top:140px;"></div>
-      </div>
+  <section class="program-hero" aria-labelledby="program-title">
+    <div class="container">
+      <p class="program-kicker">EDUCATION · TAXPEDIA</p>
+      <h1 id="program-title">EU Youth Tax Literacy Program</h1>
+      <p class="program-lede"><?php echo itlp_e('program-lede'); ?></p>
+      <a class="btn btn-primary" href="#tutte-le-lezioni">
+        <?php echo itlp_e('explore'); ?> <span aria-hidden="true">↓</span>
+      </a>
     </div>
   </section>
 
-  <section class="program-content">
-
-  <header class="program-header">
-
-    <p class="program-lede">
-      <?php echo itlp_e('program-lede'); ?>
-    </p>
-
-    <p><strong><?php echo itlp_e('update'); ?></strong> <time datetime="2026-11-28"> 28/11/2026</time></p>
-  </header>
-
-  <hr style="margin:2rem 0;" />
-
-  <h3 id="tutte-le-lezioni"><?php echo itlp_e('download'); ?></h3>
-  <p style="margin-top:.25rem;"><?php echo itlp_e('download_p'); ?></p>
-
-  <ul class="lessons" style="list-style:none; padding:0; display:grid; gap:1rem;">
-    <!-- CARD 1 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('Starter-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;"><?php echo itlp_e('Starter-description'); ?></p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_Tasse101.pdf" download><?php echo itlp_e('download_pdf'); ?></a>
+  <section class="container program-content" aria-labelledby="tutte-le-lezioni">
+    <header class="program-header">
+      <div>
+        <h2 id="tutte-le-lezioni" tabindex="-1"><?php echo itlp_e('resources'); ?></h2>
+        <p class="program-overview"><?php echo itlp_e('program-overview'); ?></p>
+        <p class="program-resources-copy"><?php echo itlp_e('download_p'); ?></p>
       </div>
-    </li>
+      <p class="program-updated"><strong><?php echo itlp_e('update'); ?></strong> <time datetime="2026-12-08"> 08/12/2026</time></p>
+    </header>
 
-    <!-- CARD 2 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('IRPEF-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('IRPEF-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_IRPEF.pdf" download><?php echo itlp_e('download_pdf'); ?></a>
-      </div>
-    </li>
+    <ul class="lessons" role="list">
+      <li class="lesson-card lesson-card--starter">
+        <div class="lesson-cover" aria-hidden="true"><span>Starter Pack</span></div>
+        <div class="lesson-body">
+          <h3 id="lesson-starter"><?php echo itlp_e('Starter-title'); ?></h3>
+          <p class="lesson-description"><?php echo itlp_e('Starter-description'); ?></p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_Tasse101.pdf" hreflang="it" download aria-describedby="lesson-starter"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 3 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('IVA-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('IVA-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_IVA.pdf" download><?php echo itlp_e('download_pdf'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-irpef"><?php echo itlp_e('IRPEF-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('IRPEF-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_IRPEF.pdf" hreflang="it" download aria-describedby="lesson-irpef"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 4 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('EU-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('EU-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT, EN</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_Bilancio_UE.pdf" download><?php echo itlp_e('download_pdf_it'); ?></a>
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_EU_Budget.pdf" download><?php echo itlp_e('download_pdf_en'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-iva"><?php echo itlp_e('IVA-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('IVA-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_IVA.pdf" hreflang="it" download aria-describedby="lesson-iva"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 5 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('DEBT-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('DEBT-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('DEBT-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_Debito_Pubblico.pdf" download><?php echo itlp_e('download_pdf'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-eu"><?php echo itlp_e('EU-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('EU-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('feature2'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT, EN</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions lesson-actions--bilingual">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_Bilancio_UE.pdf" hreflang="it" aria-label="<?php echo itlp_e('download_pdf_it'); ?>" download aria-describedby="lesson-eu"><span><?php echo itlp_e('download_pdf'); ?> <span aria-hidden="true">· IT</span></span></a>
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_EU_Budget.pdf" hreflang="en" aria-label="<?php echo itlp_e('download_pdf_en'); ?>" download aria-describedby="lesson-eu"><span><?php echo itlp_e('download_pdf'); ?> <span aria-hidden="true">· EN</span></span></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 6 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('STATE-BUDGET-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('STATE-BUDGET-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('STATE-BUDGET-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_Bilancio_Stato.pdf" download><?php echo itlp_e('download_pdf'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-debt"><?php echo itlp_e('DEBT-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('DEBT-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('DEBT-feature'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_Debito_Pubblico.pdf" hreflang="it" download aria-describedby="lesson-debt"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 7 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('PUBLIC-SPENDING-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('PUBLIC-SPENDING-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('PUBLIC-SPENDING-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary" href="/tools/downloads/TAXpedia_Spesa_pubblica.pdf" download><?php echo itlp_e('download_pdf_it'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-state-budget"><?php echo itlp_e('STATE-BUDGET-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('STATE-BUDGET-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('STATE-BUDGET-feature'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_Bilancio_Stato.pdf" hreflang="it" download aria-describedby="lesson-state-budget"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 8 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('LOCAL-FINANCE-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('LOCAL-FINANCE-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('LOCAL-FINANCE-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary"><?php echo itlp_e('soon'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-public-spending"><?php echo itlp_e('PUBLIC-SPENDING-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('PUBLIC-SPENDING-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('PUBLIC-SPENDING-feature'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_Spesa_pubblica.pdf" hreflang="it" download aria-describedby="lesson-public-spending"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 9 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('EU-FUNDS-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('EU-FUNDS-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('EU-FUNDS-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary"><?php echo itlp_e('soon'); ?></a>
-      </div>
-    </li>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-local-finance"><?php echo itlp_e('LOCAL-FINANCE-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('LOCAL-FINANCE-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('LOCAL-FINANCE-feature'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+            <span class="lesson-format">PDF</span>
+          </p>
+          <div class="lesson-actions">
+            <a class="btn lesson-download" href="/tools/downloads/TAXpedia_FinanzaLocale.pdf" hreflang="it" download aria-describedby="lesson-local-finance"><?php echo itlp_e('download_pdf'); ?></a>
+          </div>
+        </div>
+      </li>
 
-    <!-- CARD 10 -->
-    <li class="lesson-card">
-      <h4 style="margin:.25rem 0;"><?php echo itlp_e('ECONOMIC-DATA-title'); ?></h4>
-      <p style="margin:.25rem 0 0.75rem;">
-        <?php echo itlp_e('ECONOMIC-DATA-description'); ?>
-      </p>
-      <p class="lesson-meta" style="margin:0 0 .75rem; font-size:.95rem; opacity:.85;">
-        <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('ECONOMIC-DATA-feature'); ?></span> · <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
-      </p>
-      <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-        <a class="btn btn-secondary"><?php echo itlp_e('soon'); ?></a>
-      </div>
-    </li>
-  </ul>
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-eu-funds"><?php echo itlp_e('EU-FUNDS-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('EU-FUNDS-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('EU-FUNDS-feature'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+          </p>
+          <div class="lesson-actions">
+            <span class="lesson-status"><?php echo itlp_e('soon'); ?></span>
+          </div>
+        </div>
+      </li>
 
-  <hr style="margin:2rem 0;" />
+      <li class="lesson-card">
+        <div class="lesson-cover" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <h3 id="lesson-economic-data"><?php echo itlp_e('ECONOMIC-DATA-title'); ?></h3>
+          <p class="lesson-description">
+            <?php echo itlp_e('ECONOMIC-DATA-description'); ?>
+          </p>
+          <p class="lesson-meta">
+            <span><strong><?php echo itlp_e('feature1'); ?></strong><?php echo itlp_e('ECONOMIC-DATA-feature'); ?></span>
+            <span><strong><?php echo itlp_e('feature3'); ?></strong> IT</span>
+          </p>
+          <div class="lesson-actions">
+            <span class="lesson-status"><?php echo itlp_e('soon'); ?></span>
+          </div>
+        </div>
+      </li>
+    </ul>
 
-  <h3>Disclaimer</h3>
-    <p style="margin-top:.75rem;">
-      <?php echo itlp_e('disclaimer'); ?>
-    </p>
+    <aside class="program-disclaimer" aria-labelledby="program-disclaimer-title">
+      <h3 id="program-disclaimer-title">Disclaimer</h3>
+      <p><?php echo itlp_e('disclaimer'); ?></p>
+    </aside>
   </section>
-  </main>
+</main>
 
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/footer.php'; ?>
 </body>

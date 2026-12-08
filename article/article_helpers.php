@@ -92,6 +92,52 @@ function tp_article_registry(): array {
   return $cards;
 }
 
+function tp_article_authors(): array {
+  static $authors;
+  if ($authors === null) {
+    $names = [
+      'francesco-calabrese-vallino' => ['Francesco', 'Calabrese Vallino'],
+      'francesca-ricciuti' => ['Francesca', 'Ricciuti'],
+      'lorenzo-oliva' => ['Lorenzo', 'Oliva'],
+      'matteo-cairoli' => ['Matteo', 'Cairoli'],
+      'filippo-canepa' => ['Filippo', 'Canepa'],
+      'ottilia-ogliari' => ['Ottilia', 'Ogliari'],
+      'riccardo-cervillio' => ['Riccardo Francesco', 'Cervillio'],
+      'tommaso-prever' => ['Tommaso', 'Prever'],
+    ];
+    uasort($names, static fn(array $a, array $b): int =>
+      strcmp(tp_article_normalize($a[1]), tp_article_normalize($b[1])) ?: strcasecmp($a[0], $b[0])
+    );
+    $authors = array_map(static fn(array $name): string => implode(' ', $name), $names);
+  }
+  return $authors;
+}
+
+function tp_article_byline(string $id, string $lang, bool $hasDate = true): string {
+  static $cards;
+  $cards ??= array_column(tp_article_registry(), null, 'id');
+  $names = tp_article_authors();
+  $byline = [];
+  foreach ($cards[$id]['authors'] ?? [] as $author) {
+    if (!isset($names[$author])) continue;
+    $name = tp_article_h($names[$author]);
+    $profile = '/aboutus/team/' . rawurlencode($author) . '.php';
+    if (tp_article_local_file($profile)) {
+      $url = tp_article_h($profile . '?' . http_build_query(['lang' => $lang]));
+      $byline[] = '<a class="article-byline-name" href="' . $url . '" rel="author">' . $name . '</a>';
+    } else {
+      $byline[] = '<strong class="article-byline-name">' . $name . '</strong>';
+    }
+  }
+  if ($byline === []) return '';
+  $authorList = array_pop($byline);
+  if ($byline !== []) {
+    $authorList = implode(', ', $byline) . ($lang === 'en' ? ' and ' : ' e ') . $authorList;
+  }
+  return '<span class="article-byline">' . ($lang === 'en' ? 'By ' : 'A cura di ')
+    . $authorList . '</span>' . ($hasDate ? ' · ' : '');
+}
+
 function tp_article_public_cards(?array $cards = null, ?string $lang = null): array {
   $result = [];
   foreach ($cards ?? tp_article_registry() as $card) {
@@ -120,7 +166,7 @@ function tp_article_filters(array $input): array {
       if ($code === null) $filters['invalid'] = true;
       $filters[$key] = $code ?? '';
     } elseif ($key === 'authors') {
-      if ($raw !== '' && !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $raw)) $filters['invalid'] = true;
+      if ($raw !== '' && $raw !== 'other-authors' && !isset(tp_article_authors()[$raw])) $filters['invalid'] = true;
       else $filters[$key] = $raw;
     } elseif ($key === 'page') {
       if (!preg_match('/^[1-9][0-9]{0,5}$/D', $raw)) $filters['invalid'] = true;
@@ -153,7 +199,12 @@ function tp_article_select(array $cards, array $filters, string $lang): array {
     if ($type !== '' && $card['content_type'] !== $type) return false;
     if ($author !== '') {
       $authors = $card['authors'] ?? [];
-      if (!is_array($authors) || !in_array($author, $authors, true)) return false;
+      if (!is_array($authors)) return false;
+      if ($author === 'other-authors') {
+        // Sector explainers are editorial content. Tools have no byline.
+        if (!in_array($card['content_type'], ['article', 'sector'], true)
+          || array_intersect($authors, array_keys(tp_article_authors())) !== []) return false;
+      } elseif (!in_array($author, $authors, true)) return false;
     }
     if ($query !== '') {
       $text = tp_article_text($card, 'title', $lang) . ' ' . tp_article_text($card, 'excerpt', $lang) . ' ' . tp_article_text($card, 'country', $lang) . ' ' . tp_article_text($card, 'tag', $lang);

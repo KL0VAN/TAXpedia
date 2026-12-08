@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../i18n/i18n.php';
+require_once __DIR__ . '/../article_helpers.php';
 
 if (!function_exists('ponte_get_lang')) {
   function ponte_get_lang() {
@@ -43,7 +44,6 @@ $PONTE_I18N = array(
 
     'p3' => 'Conseguentemente, alcune proposte più strutturate, per trovare una soluzione al problema, sono state presentate da associazioni come The Good Lobby e campagne come “Voto dove vivo”: si potrebbe infatti considerare l’opzione di inviare a domicilio la scheda elettorale, (come avviene per i residenti all’estero), da rispedire poi per posta, oppure votazioni anticipate per i fuorisede, così che le schede possano essere poi reindirizzate per tempo ai comuni di riferimento, tralasciando soluzioni più radicali come il voto digitale che porta con sé ancora molte incognite come la sicurezza, l’anonimato e l’affidabilità.',
 
-    'author' => 'A cura di Ottilia Ogliari',
 
     'sources' => 'Fonti',
     'src1' => '',
@@ -67,7 +67,6 @@ $PONTE_I18N = array(
 
     'p3' => 'Consequently, some more structured proposals to find a solution to the problem have been put forward by associations such as The Good Lobby and campaigns such as “I vote where I live”: one option could be to send the ballot paper directly to voters’ homes (as already happens for residents abroad), to then be returned by post, or to introduce early voting for non-resident voters, so that the ballots can then be redirected in time to the relevant municipalities, setting aside more radical solutions such as digital voting, which still raises many uncertainties regarding security, anonymity, and reliability.',
 
-    'author' => 'Edited by Ottilia Ogliari',
 
     'sources' => 'Sources',
     'src1' => '',
@@ -116,7 +115,7 @@ if (!function_exists('ponte_e')) {
           <?php echo ponte_e('subtitle'); ?>
         </p>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo ponte_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_italia_votofuorisedephp', tp_lang()); ?><?php echo ponte_e('updated'); ?></small>
         </p>
       </header>
 
@@ -135,7 +134,6 @@ if (!function_exists('ponte_e')) {
       <p style="text-align:center;"><?php echo ponte_e('read'); ?><a href="/article/italia/costo_regionali.php" style="text-decoration: underline;"><?php echo ponte_e('article'); ?></a></p>
       <p><?php echo ponte_e('p3'); ?></p>
 
-      <p><?php echo ponte_e('author'); ?></p>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

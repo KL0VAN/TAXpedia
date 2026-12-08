@@ -127,7 +127,7 @@ $IMP_STATS = array(
   array('value' => '9',   'label' => 'stat_4_label', 'desc' => 'stat_4_desc'),
   array('value' => '6',   'label' => 'stat_5_label', 'desc' => 'stat_5_desc'),
   array('value' => '10.000+', 'counter_target' => 10000, 'label' => 'stat_6_label', 'desc' => 'stat_6_desc'),
-  array('value' => '130.000+', 'counter_target' => 130000, 'label' => 'stat_7_label', 'desc' => 'stat_7_desc'),
+  array('value' => '150.000+', 'counter_target' => 150000, 'label' => 'stat_7_label', 'desc' => 'stat_7_desc'),
   array('value' => '5',   'label' => 'stat_8_label', 'desc' => 'stat_8_desc'),
 );
 

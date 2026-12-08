@@ -14,6 +14,7 @@ $TPM_I18N = array(
     'sub'          => 'Scegli un calcolatore nazionale e scopri come si divide la spesa pubblica nei diversi paesi europei.',
     'aria_select'  => 'Seleziona un calcolatore nazionale',
     'btn_conf'     => 'Confronta diversi paesi Europei',
+    'open_calc'    => 'Apri calcolatore',
 
     'it_name'      => 'Italia',
     'fr_name'      => 'Francia',
@@ -50,6 +51,7 @@ $TPM_I18N = array(
     'sub'          => 'Choose a national calculator and see how public spending is divided across European countries.',
     'aria_select'  => 'Select a national calculator',
     'btn_conf'     => 'Compare different European countries',
+    'open_calc'    => 'Open calculator',
 
     'it_name'      => 'Italy',
     'fr_name'      => 'France',
@@ -81,6 +83,37 @@ $TPM_I18N = array(
   ),
 );
 
+
+$TPM_COUNTRIES = array(
+  'it' => 'italia',
+  'fr' => 'france',
+  'de' => 'germany',
+  'es' => 'spain',
+  'be' => 'belgium',
+  'nl' => 'netherlands',
+  'lu' => 'luxembourg',
+  'at' => 'austria',
+  'hr' => 'croatia',
+  'pl' => 'poland',
+  'pt' => 'portugal',
+  'si' => 'slovenia',
+  'bg' => 'bulgaria',
+  'cz' => 'czech',
+  'dk' => 'denmark',
+  'gr' => 'greece',
+  'hu' => 'hungary',
+  'ie' => 'ireland',
+  'ro' => 'romania',
+  'se' => 'sweden',
+  'lv' => 'latvia',
+  'ee' => 'estonia',
+  'lt' => 'lithuania',
+  'sk' => 'slovakia',
+  'fi' => 'finland',
+  'cy' => 'cyprus',
+  'mt' => 'malta',
+);
+
 if (!function_exists('tpm_t')) {
   function tpm_t($key) {
     global $TPM_LANG, $TPM_I18N;
@@ -99,6 +132,25 @@ if (!function_exists('tpm_e')) {
     return htmlspecialchars(tpm_t($key), ENT_QUOTES, 'UTF-8');
   }
 }
+
+$directory = [
+  'lang' => $TPM_LANG,
+  'label' => tpm_t('aria_select'),
+  'compare_url' => '/tools/comparison.php',
+  'compare_label' => tpm_t('btn_conf'),
+  'action' => tpm_t('open_calc'),
+  'compare_footer' => true,
+  'countries' => [],
+];
+foreach ($TPM_COUNTRIES as $code => $slug) {
+  $path = '/calculator/' . $slug . '/';
+  $flag = $code === 'it' ? 'flagitaly.png' : 'flag' . $slug . '.png';
+  $directory['countries'][] = [
+    'name' => tpm_t($code . '_name'),
+    'href' => $path . $slug . '.php',
+    'flag' => $path . $flag,
+  ];
+}
 ?>
 <!doctype html>
 <html lang="<?php echo htmlspecialchars($TPM_LANG, ENT_QUOTES, 'UTF-8'); ?>">
@@ -111,258 +163,23 @@ if (!function_exists('tpm_e')) {
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/styleIndex.css">
-  <!-- IMPORTANTE: percorso assoluto + cache busting (Aruba spesso cache aggressiva) -->
-  <link rel="stylesheet" href="/calculator/NazioniStyle.css?v=20260208">
+  <link rel="stylesheet" href="/calculator/NazioniStyle.css?v=<?php echo (int) filemtime(__DIR__ . '/NazioniStyle.css'); ?>">
   <link rel="stylesheet" href="/style/eu-profile-placeholder.css?v=<?php echo (int) filemtime(__DIR__ . '/../style/eu-profile-placeholder.css'); ?>">
 </head>
 
 <body>
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php'; ?>
 
-  <main class="container" id="main">
+  <main class="container country-directory" id="main">
     <section class="countries-head">
-      <h1 class="countries-title" style="text-align:center"><?php echo tpm_e('h1'); ?></h1>
+      <h1 class="countries-title"><?php echo tpm_e('h1'); ?></h1>
       <p class="countries-sub"><?php echo tpm_e('sub'); ?></p>
     </section>
 
-    <div class="cta-row" style="text-align: center;">
-      <a class="btn btn-primary" href="/tools/comparison.php"><?php echo tpm_e('btn_conf'); ?></a>
-    </div>
-
-    <?php require __DIR__ . '/../partials/eu-profile-placeholder.php'; ?>
-
-    <section aria-label="<?php echo tpm_e('aria_select'); ?>">
-      <div class="country-grid">
-
-        <!-- Italia -->
-        <a href="/calculator/italia/italia.php" class="nation-card">
-          <span class="nation-flag flag-italy" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('it_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Francia -->
-        <a href="/calculator/france/france.php" class="nation-card">
-          <span class="nation-flag flag-france" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('fr_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Germania -->
-        <a href="/calculator/germany/germany.php" class="nation-card">
-          <span class="nation-flag flag-germany" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('de_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Spagna -->
-        <a href="/calculator/spain/spain.php" class="nation-card">
-          <span class="nation-flag flag-spain" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('es_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Belgio -->
-        <a href="/calculator/belgium/belgium.php" class="nation-card">
-          <span class="nation-flag flag-belgium" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('be_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Olanda -->
-        <a href="/calculator/netherlands/netherlands.php" class="nation-card">
-          <span class="nation-flag flag-netherlands" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('nl_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Lussemburgo -->
-        <a href="/calculator/luxembourg/luxembourg.php" class="nation-card">
-          <span class="nation-flag flag-luxembourg" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('lu_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Austria -->
-        <a href="/calculator/austria/austria.php" class="nation-card">
-          <span class="nation-flag flag-austria" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('at_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Croazia -->
-        <a href="/calculator/croatia/croatia.php" class="nation-card">
-          <span class="nation-flag flag-croatia" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('hr_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Polonia -->
-        <a href="/calculator/poland/poland.php" class="nation-card">
-          <span class="nation-flag flag-poland" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('pl_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Portogallo -->
-        <a href="/calculator/portugal/portugal.php" class="nation-card">
-          <span class="nation-flag flag-portugal" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('pt_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Slovenia -->
-        <a href="/calculator/slovenia/slovenia.php" class="nation-card">
-          <span class="nation-flag flag-slovenia" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('si_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Bulgaria -->
-        <a href="/calculator/bulgaria/bulgaria.php" class="nation-card">
-          <span class="nation-flag flag-bulgaria" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('bg_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Cechia -->
-        <a href="/calculator/czech/czech.php" class="nation-card">
-          <span class="nation-flag flag-czech" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('cz_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Danimarca -->
-        <a href="/calculator/denmark/denmark.php" class="nation-card">
-          <span class="nation-flag flag-denmark" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('dk_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Grecia -->
-        <a href="/calculator/greece/greece.php" class="nation-card">
-          <span class="nation-flag flag-greece" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('gr_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Ungheria -->
-        <a href="/calculator/hungary/hungary.php" class="nation-card">
-          <span class="nation-flag flag-hungary" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('hu_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Irlanda -->
-        <a href="/calculator/ireland/ireland.php" class="nation-card">
-          <span class="nation-flag flag-ireland" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('ie_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Romania -->
-        <a href="/calculator/romania/romania.php" class="nation-card">
-          <span class="nation-flag flag-romania" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('ro_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Svezia -->
-        <a href="/calculator/sweden/sweden.php" class="nation-card">
-          <span class="nation-flag flag-sweden" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('se_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Lettonia -->
-        <a href="/calculator/latvia/latvia.php" class="nation-card">
-          <span class="nation-flag flag-latvia" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('lv_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Estonia -->
-        <a href="/calculator/estonia/estonia.php" class="nation-card">
-          <span class="nation-flag flag-estonia" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('ee_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Lituania -->
-        <a href="/calculator/lithuania/lithuania.php" class="nation-card">
-          <span class="nation-flag flag-lithuania" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('lt_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Slovacchia -->
-        <a href="/calculator/slovakia/slovakia.php" class="nation-card">
-          <span class="nation-flag flag-slovakia" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('sk_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Finlandia -->
-        <a href="/calculator/finland/finland.php" class="nation-card">
-          <span class="nation-flag flag-finland" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('fi_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Cipro -->
-        <a href="/calculator/cyprus/cyprus.php" class="nation-card">
-          <span class="nation-flag flag-cyprus" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('cy_name'); ?></h3>
-          </div>
-        </a>
-
-        <!-- Malta -->
-        <a href="/calculator/malta/malta.php" class="nation-card">
-          <span class="nation-flag flag-malta" aria-hidden="true"></span>
-          <div class="nation-header">
-            <h3 class="nation-name"><?php echo tpm_e('mt_name'); ?></h3>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <br>
-    <div class="cta-row" style="text-align: center;">
-      <a class="btn btn-primary" href="/tools/comparison.php"><?php echo tpm_e('btn_conf'); ?></a>
-    </div>
+    <?php require __DIR__ . '/../partials/country-directory.php'; ?>
   </main>
 
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/footer.php'; ?>
 
-  <!-- IMPORTANTE: percorso assoluto + cache busting -->
-  <script src="/calculator/NazioniController.js?v=20260208"></script>
 </body>
 </html>
-

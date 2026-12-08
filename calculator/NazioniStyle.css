@@ -1,213 +1,211 @@
-/* ===================== Component: Calcolatori per Nazione ===================== */
-/* Coerente con TAXpedia (usa variabili globali da styleIndex.css) */
-
-.countries-head{ margin: 1.25rem 0 .9rem; }
-.countries-title{
-  margin:0;
-  color:var(--brand);
-  font-family:"Merriweather", Georgia, serif;
-  line-height:1.15;
-}
-.countries-sub{ margin:.35rem 0 0; color:var(--muted); }
-
-.country-grid{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr)); /* 3 card per riga */
-  gap:1.2rem;
+/* Shared country selection for calculators and country profiles. */
+.country-directory {
+  width: 100%;
+  max-width: 1160px;
+  flex: 1 0 auto;
 }
 
-/* 2 colonne su schermi medi */
-@media (max-width: 900px){
-  .country-grid{
-    grid-template-columns:repeat(2, minmax(0, 1fr));
+.country-directory .countries-head {
+  margin: .5rem auto 1.5rem;
+  text-align: center;
+}
+
+.country-directory .countries-title {
+  color: var(--brand);
+}
+
+.country-directory .countries-sub {
+  max-width: 70ch;
+  margin: .5rem auto 0;
+  color: var(--muted);
+}
+
+.country-directory .dash-eu-preview {
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: .9rem 1rem;
+}
+
+.country-directory .dash-eu-preview h2 {
+  margin-bottom: .35rem;
+  font-size: 1.25rem;
+}
+
+.country-directory .dash-eu-preview .dash-eu-preview-status {
+  margin-top: .35rem;
+}
+
+.country-directory .country-controls {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  margin-bottom: 1rem;
+}
+
+.country-directory .country-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.country-directory .country-search label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.country-directory .country-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: .65rem .85rem;
+  border: 1px solid #8797ad;
+  border-radius: .65rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.country-directory .country-search input::placeholder {
+  color: var(--muted);
+}
+
+.country-directory .btn-primary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1rem;
+  border-radius: .65rem;
+  box-shadow: none;
+  font-size: .9375rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.country-directory :is(.nation-card, .btn-primary, input):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.country-directory .country-results {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.country-directory .country-results:empty {
+  margin: 0;
+}
+
+.country-directory .country-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: .85rem;
+}
+
+.country-directory .nation-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .5rem;
+  padding: .7rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
+  color: var(--brand);
+  text-decoration: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.country-directory .nation-card[hidden] {
+  display: none;
+}
+
+.country-directory .nation-card:hover {
+  border-color: #9cb3d3;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, .09);
+}
+
+.country-directory .nation-flag {
+  display: flex;
+  height: clamp(5rem, 11vw, 6.25rem);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem;
+  border-radius: .45rem;
+  background: #eef3fa;
+}
+
+.country-directory .nation-flag img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, .16);
+}
+
+.country-directory .nation-name {
+  margin: 0;
+  color: var(--brand);
+  font-size: clamp(.9375rem, .875rem + .35vw, 1.125rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.country-directory .nation-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  margin-top: auto;
+  color: var(--muted);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.country-directory .nation-action span {
+  color: var(--brand);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.country-directory .country-compare-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 340px) {
+  .country-directory ~ .site-footer .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 22rem) {
+  .country-directory .country-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 44rem) {
+  .country-directory .country-controls {
+    flex-direction: row;
+    align-items: stretch;
   }
+  .country-directory .country-controls .btn-primary { flex: 0 0 18.5rem; }
 }
 
-/* 1 colonna su mobile stretto */
-@media (max-width: 600px){
-  .country-grid{
-    grid-template-columns:1fr;
-  }
+@media (min-width: 48rem) {
+  .country-directory .country-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Card singola nazione */
-.nation-card{
-  display:flex;
-  flex-direction:column;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  text-decoration:none;
-  color:inherit;
-  overflow:hidden;
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  height:100%;
-}
-.nation-card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 28px rgba(2,6,23,.12);
-  border-color:rgba(0,0,0,.06);
-}
-.nation-card:focus-visible{
-  outline:2px solid rgba(255,204,0,.6);
-  outline-offset:3px;
+@media (min-width: 68rem) {
+  .country-directory .country-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* BLOCCO BANDIERA – occupa la parte alta del riquadro */
-.nation-flag{
-  width:100%;
-  /* card più alte: aumenta qui se la vuoi ancora più grande */
-  height:180px;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  flex-shrink:0;
-  transition:transform .3s cubic-bezier(.2,.6,.2,1);
+@media (prefers-reduced-motion: reduce) {
+  .country-directory :is(.nation-card, .btn-primary) { transition: none; }
 }
-.nation-card:hover .nation-flag{
-  transform:scale(1.03);
-}
-
-/* Testi FUORI dalla bandiera: nella parte bianca sotto */
-.nation-header{
-  padding:.7rem .9rem .25rem;
-}
-.nation-name{
-  font-weight:800;
-  color:var(--brand);
-  font-family:"Merriweather", Georgia, serif;
-}
-
-/* Descrizione sotto il titolo, sempre su bianco */
-.nation-foot{
-  padding:0 .9rem .8rem;
-  font-weight:600;
-  color:var(--muted);
-}
-
-.flag-italy{
-  background-image:url("italia/flagitaly.png"); 
-}
-
-.flag-france{
-  background-image:url("france/flagfrance.png");
-}
-
-.flag-germany{
-  background-image:url("germany/flaggermany.png");
-}
-
-.flag-spain{
-  background-image:url("spain/flagspain.png");
-}
-
-.flag-belgium{
-  background-image:url("belgium/flagbelgium.png");
-}
-
-.flag-netherlands{
-  background-image:url("netherlands/flagnetherlands.png");
-}
-
-.flag-luxembourg{
-  background-image:url("luxembourg/flagluxembourg.png");
-}
-
-.flag-austria{
-  background-image:url("austria/flagaustria.png");
-}
-
-.flag-croatia{
-  background-image:url("croatia/flagcroatia.png");
-}
-
-.flag-poland{
-  background-image:url("poland/flagpoland.png");
-}
-
-.flag-portugal{
-  background-image:url("portugal/flagportugal.png");
-}
-
-.flag-slovenia{
-  background-image:url("slovenia/flagslovenia.png");
-}
-
-.flag-bulgaria{
-  background-image:url("bulgaria/flagbulgaria.png");
-}
-
-.flag-czech{
-  background-image:url("czech/flagczech.png");
-}
-
-.flag-denmark{
-  background-image:url("denmark/flagdenmark.png");
-}
-
-.flag-greece{
-  background-image:url("greece/flaggreece.png");
-}
-
-.flag-hungary{
-  background-image:url("hungary/flaghungary.png");
-}
-
-.flag-ireland{
-  background-image:url("ireland/flagireland.png");
-}
-
-.flag-romania{
-  background-image:url("romania/flagromania.png");
-}
-
-.flag-sweden{
-  background-image:url("sweden/flagsweden.png");
-}
-
-.flag-latvia{
-  background-image:url("latvia/flaglatvia.png");
-}
-
-.flag-estonia{
-  background-image:url("estonia/flagestonia.png");
-}
-
-.flag-lithuania{
-  background-image:url("lithuania/flaglithuania.png");
-}
-
-.flag-slovakia{
-  background-image:url("slovakia/flagslovakia.png");
-}
-
-.flag-finland{
-  background-image:url("finland/flagfinland.png");
-}
-
-.flag-cyprus{
-  background-image:url("cyprus/flagcyprus.png");
-}
-
-.flag-malta{
-  background-image:url("malta/flagmalta.png");
-}
-
-/* Stati */
-.nation-card.is-active .nation-foot{ color:var(--brand); }
-.nation-card.is-soon{ background:linear-gradient(180deg,#f8fafc,#fff); border-style:dashed; opacity:.92; cursor:default; }
-.nation-card.is-soon .nation-name{ color:#334155; }
-.nation-card.is-soon .nation-foot{ color:#64748b; }
-
-/* Motion respect */
-@media (prefers-reduced-motion: reduce){
-  .nation-card, .nation-flag{ transition:none; }
-  .nation-flag{ transform:none; }
-}
-
-/* Sticky footer (in caso di contenuti corti) */
-html, body{ height:100%; }
-body{ display:flex; flex-direction:column; min-height:100vh; }
-main{ flex:1 0 auto; }
-.site-footer{ margin-top:auto; }

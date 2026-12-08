@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../../i18n/i18n.php';
+require_once __DIR__ . '/../../article_helpers.php';
 
 if (!function_exists('ponte_get_lang')) {
   function ponte_get_lang() {
@@ -48,7 +49,6 @@ Inoltre, nel piano originale, usato se vogliamo anche come giustificazione della
 Gli obiettivi, i valori delle Olimpiadi vengono sempre seguiti? Abbiamo generato “cattedrali nel deserto” o migliorato la situazione delle infrastrutture? Conviene ancora fare le Olimpiadi?
 Solamente con il tempo scopriremo se avremo raggiunto il traguardo olimpico.',
 
-    'author' => 'A cura di Matteo Cairoli e Filippo Canepa',
 
     'sources' => 'Fonti',
     'src1' => '',
@@ -78,7 +78,6 @@ Moreover, in the original plan, used if you will also as a justification for bui
 Are the goals and values of the Olympics always followed? Have we created “cathedrals in the desert” or improved infrastructure? Is it still worth hosting the Olympics?
 Only time will tell whether we have truly reached the Olympic finish line.',
 
-    'author' => 'Written by Matteo Cairoli and Filippo Canepa',
 
     'sources' => 'Sources',
     'src1' => '',
@@ -127,7 +126,7 @@ if (!function_exists('ponte_e')) {
           <?php echo ponte_e('subtitle'); ?>
         </p>
         <p class="meta" style="margin:.5rem 0 0;">
-          <small><?php echo ponte_e('updated'); ?></small>
+          <small><?php echo tp_article_byline('article_italia_infrastrutture_olimpiadiphp', tp_lang()); ?><?php echo ponte_e('updated'); ?></small>
         </p>
       </header>
 
@@ -153,7 +152,6 @@ if (!function_exists('ponte_e')) {
 
       <p><?php echo ponte_e('p3_2'); ?></p>
 
-      <p><?php echo ponte_e('author'); ?></p>
 
       <hr style="margin:2rem 0; opacity:.25;">
 

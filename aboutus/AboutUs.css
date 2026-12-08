@@ -50,15 +50,13 @@
   max-width:100%;
 }
 
-/* centra l’immagine dentro la card */
-.member-photo{
-  margin-inline:auto;
-}
-
 /* foto: centrata, con border-radius e shadow - dimensione responsiva */
 .member-photo{
   width:260px;
-  height:260px;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  margin-inline:auto;
   object-fit:cover;
   border-radius:14px;
   box-shadow:var(--shadow);
@@ -91,11 +89,11 @@ main#main{padding-bottom:3.5rem}
 
 /* responsive */
 @media (max-width:900px){
-  .member-photo{width:220px;height:220px}
+  .member-photo{width:220px}
   .member-card{padding:.9rem}
 }
 @media (max-width:520px){
-  .member-photo{width:180px;height:180px}
+  .member-photo{width:180px}
   .container--narrow{padding-inline:.8rem}
 }
 /* ------------------- BOX / CARD LAYOUT per ciascun grafico ------------------- */
@@ -351,6 +349,14 @@ main.container { flex: 1 0 auto; padding-top: 1.25rem; padding-bottom: 1.25rem; 
   border: 1px solid rgba(35, 91, 160, .24);
   color: var(--brand);
   text-decoration: none;
+}
+
+.founders-grid .founder-link .muted{
+  margin-bottom: 1.3rem;
+}
+
+.founders-grid .founder-link .profile-link{
+  margin-top: auto;
 }
 
 .founders-grid .founder-link:hover .profile-link,
