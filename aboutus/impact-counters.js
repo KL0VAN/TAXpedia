@@ -9,16 +9,24 @@
   if (motion.matches || !window.IntersectionObserver || !window.requestAnimationFrame) return;
 
   const duration = 3000;
-  const formatter = new Intl.NumberFormat('it-IT');
-  const states = counters.map(element => ({
-    element,
-    value: element.querySelector('.impact-counter-value'),
-    target: Number(element.dataset.counterTarget),
-    finalText: element.querySelector('.impact-counter-value').textContent,
-    started: false,
-    startTime: null,
-    complete: false
-  }));
+  const visibilityThreshold = 0.15;
+  const locale = document.documentElement.lang === 'en' ? 'en-US' : 'it-IT';
+  const formatter = new Intl.NumberFormat(locale, { useGrouping: 'always' });
+  const states = counters.map(element => {
+    const value = element.querySelector('.impact-counter-value');
+    const finalText = value.textContent;
+    return {
+      card: element.closest('.impact-card'),
+      value,
+      target: Number(element.dataset.counterTarget),
+      finalText,
+      suffix: finalText.endsWith('+') ? '+' : '',
+      started: false,
+      visible: false,
+      startTime: null,
+      complete: false
+    };
+  });
   let frame = null;
   let observer;
 
@@ -40,7 +48,7 @@
         if (state.startTime === null) state.startTime = timestamp;
         const progress = Math.min((timestamp - state.startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const text = progress === 1 ? state.finalText : formatter.format(Math.floor(state.target * eased)) + '+';
+        const text = progress === 1 ? state.finalText : formatter.format(Math.floor(state.target * eased)) + state.suffix;
         if (state.value.textContent !== text) state.value.textContent = text;
         state.complete = progress === 1;
       });
@@ -53,24 +61,30 @@
     }
   };
 
+  const startVisible = () => {
+    if (document.hidden || motion.matches) return;
+    states.forEach(state => {
+      if (!state.visible || state.started || state.complete) return;
+      state.started = true;
+      state.value.textContent = '0' + state.suffix;
+      observer.unobserve(state.card);
+    });
+    if (frame === null && states.some(state => state.started && !state.complete)) {
+      frame = window.requestAnimationFrame(update);
+    }
+  };
+
   try {
     observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const state = states.find(candidate => candidate.element === entry.target);
-        if (!state || state.started || state.complete) return;
-        state.started = true;
-        state.value.textContent = '0+';
-        observer.unobserve(state.element);
+        const state = states.find(candidate => candidate.card === entry.target);
+        if (state) state.visible = entry.intersectionRatio >= visibilityThreshold;
       });
-      // A shared frame clock starts counters together when both are visible.
-      if (frame === null && states.some(state => state.started && !state.complete)) {
-        frame = window.requestAnimationFrame(update);
-      }
-    }, { threshold: 0.15 });
+      startVisible();
+    }, { threshold: visibilityThreshold });
 
-    // Observe the animated metrics within the statistics section, including on mobile.
-    states.forEach(state => observer.observe(state.element));
+    states.forEach(state => observer.observe(state.card));
+    document.addEventListener('visibilitychange', startVisible);
     motion.addEventListener('change', event => {
       if (event.matches) finish();
     });

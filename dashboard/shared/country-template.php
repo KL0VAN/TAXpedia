@@ -31,7 +31,7 @@ require __DIR__ . '/page-top.php';
           <div class="dash-fact" data-metric="<?php echo dash_h($metric['key']); ?>">
             <dt><?php echo dash_h($metric['label_' . $DASH_LANG]); ?></dt>
             <dd><?php echo dash_h(dash_metric_value($metric, $country)); ?></dd>
-            <dd class="dash-period"><?php echo dash_h($meta['period'] ?? $meta['as_of'] ?? $meta['checked_on'] ?? $metric['period'] ?? ''); ?><?php if (($meta['status'] ?? '') === 'provisional'): ?> · <?php echo dash_h(dash_t('provvisorio', 'provisional')); ?><?php endif; ?></dd>
+            <dd class="dash-period"><?php echo dash_h(tp_article_display_date((string) ($meta['period'] ?? $meta['as_of'] ?? $meta['checked_on'] ?? $metric['period'] ?? ''))); ?><?php if (($meta['status'] ?? '') === 'provisional'): ?> · <?php echo dash_h(dash_t('provvisorio', 'provisional')); ?><?php endif; ?></dd>
           </div>
         <?php endforeach; ?>
       </dl>
@@ -60,7 +60,7 @@ require __DIR__ . '/page-top.php';
       <p><?php echo dash_h($taxMeta['definition_' . $DASH_LANG] ?? dash_t('Contenuti in arrivo.', 'Content coming soon.')); ?></p>
       <?php require __DIR__ . '/tax-rates.php'; ?>
       <?php if (!empty($taxMeta['source_url'])): ?>
-        <p class="dash-tax-source"><a href="<?php echo dash_h($taxMeta['source_url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo dash_h(dash_t('Fonte della classificazione', 'Classification source')); ?></a> · <?php echo dash_h($taxMeta['checked_on'] ?? ''); ?></p>
+        <p class="dash-tax-source"><a href="<?php echo dash_h($taxMeta['source_url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo dash_h(dash_t('Fonte della classificazione', 'Classification source')); ?></a> · <?php echo dash_h(tp_article_display_date((string) ($taxMeta['checked_on'] ?? ''))); ?></p>
       <?php endif; ?>
     </section>
 

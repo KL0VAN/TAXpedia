@@ -14,17 +14,6 @@ $na_h = static function (string $s): string {
   return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 };
 
-$na_date = static function (array $card): ?DateTimeImmutable {
-  $raw = trim((string) ($card['date_it'] ?? ''));
-  $date = DateTimeImmutable::createFromFormat('!d/m/Y', $raw);
-
-  if (!$date || $date->format('d/m/Y') !== $raw) {
-    return null;
-  }
-
-  return $date;
-};
-
 /*
  * La homepage mostra automaticamente gli ultimi cinque contenuti pubblicati.
  * article_data.php resta la fonte unica: non occorre più aggiornare a mano
@@ -34,17 +23,9 @@ $home_cards = array_values(array_filter($na_cards, static function (array $card)
   return !empty($card['in_archive']);
 }));
 
-usort($home_cards, static function (array $a, array $b) use ($na_date): int {
-  $a_date = $na_date($a);
-  $b_date = $na_date($b);
-  $a_timestamp = $a_date ? $a_date->getTimestamp() : 0;
-  $b_timestamp = $b_date ? $b_date->getTimestamp() : 0;
-
-  if ($a_timestamp !== $b_timestamp) {
-    return $b_timestamp <=> $a_timestamp;
-  }
-
-  return ($a['archive_order'] ?? 9999) <=> ($b['archive_order'] ?? 9999);
+usort($home_cards, static function (array $a, array $b): int {
+  return strcmp($b['date_iso'], $a['date_iso'])
+    ?: (($a['archive_order'] ?? 9999) <=> ($b['archive_order'] ?? 9999));
 });
 
 $home_cards = array_slice($home_cards, 0, 5);
@@ -67,7 +48,8 @@ $home_cards = array_slice($home_cards, 0, 5);
          aria-label="<?php echo $na_h($na_t('Ultimi cinque articoli', 'Latest five articles')); ?>">
       <?php foreach ($home_cards as $index => $card):
         $tag = $na_is_en ? ($card['tag_en'] ?? '') : ($card['tag_it'] ?? '');
-        $date = $na_is_en ? ($card['date_en'] ?? '') : ($card['date_it'] ?? '');
+        $date_iso = $card['date_iso'];
+        $date = tp_article_display_date($date_iso);
         $title = $na_is_en ? ($card['title_en'] ?? '') : ($card['title_it'] ?? '');
         $excerpt = $na_is_en ? ($card['excerpt_en'] ?? '') : ($card['excerpt_it'] ?? '');
         $country = tp_article_text($card, 'country', $na_lang);
@@ -76,10 +58,6 @@ $home_cards = array_slice($home_cards, 0, 5);
         $cover = $card['archive_cover'] ?? [];
         $cover_x = max(0, min(100, (int) ($cover['x'] ?? 50)));
         $cover_y = max(0, min(100, (int) ($cover['y'] ?? 50)));
-        $card_date = $na_date($card);
-        $date_iso = $card_date
-          ? $card_date->format('Y-m-d')
-          : (string) ($card['date_iso'] ?? '');
       ?>
       <div class="home-editorial-slide" role="listitem">
         <a class="archive-card"

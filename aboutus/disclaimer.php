@@ -20,7 +20,7 @@ $DSC_I18N = array(
   'it' => array(
     'meta_title' => 'Metodologia, fonti e disclaimer — TAXpedia',
     'h2'         => 'Metodologia, fonti e disclaimer',
-    'updated'    => 'Ultimo aggiornamento: 25 settembre 2026',
+    'updated'    => 'Ultimo aggiornamento: 25/09/2026',
     'intro'      => 'TAXpedia è un osservatorio indipendente sulla finanza pubblica europea. Il nostro obiettivo è rendere più comprensibili tasse, bilanci pubblici e politiche economiche attraverso dati ufficiali, strumenti interattivi e contenuti divulgativi. Questa pagina descrive i criteri utilizzati per raccogliere, elaborare e presentare le informazioni pubblicate sul sito, insieme ai limiti delle stime prodotte dai nostri strumenti.',
 
     'h3_sources' => 'Le nostre fonti',
@@ -76,7 +76,7 @@ $DSC_I18N = array(
   'en' => array(
     'meta_title' => 'Methodology, sources and disclaimer — TAXpedia',
     'h2'         => 'Methodology, sources and disclaimer',
-    'updated'    => 'Last updated: 25 September 2026',
+    'updated'    => 'Last updated: 25/09/2026',
     'intro'      => 'TAXpedia is an independent observatory on European public finance. Our goal is to make taxes, public budgets and economic policies easier to understand through official data, interactive tools and educational content. This page describes the criteria used to collect, process and present the information published on the website, together with the limitations of the estimates produced by our tools.',
 
     'h3_sources' => 'Our sources',

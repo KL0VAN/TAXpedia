@@ -20,7 +20,7 @@ $CR_I18N = array(
 
     'h2'             => 'Quanto costa votare?',
     'h3_stima'       => 'Stima dei costi delle elezioni regionali 2025',
-    'last_update'    => 'Ultimo aggiornamento: 20 novembre 2025',
+    'last_update'    => 'Ultimo aggiornamento: 20/11/2025',
 
     'p_intro'        => 'Le elezioni regionali muovono una “macchina” complessa, solo nel 2025 circa 18 milioni di italiani andranno a votare in più di 20 mila seggi. In questo articolo quantifichiamo quanto costa l’organizzazione della tornata 2025 nelle regioni al voto, distribuendo la spesa in sei voci: personale dei seggi, stampa e materiale, logistica e sicurezza, comunicazione istituzionale, incentivi al voto, informatizzazione e gestione dati.',
 
@@ -75,7 +75,7 @@ $CR_I18N = array(
 
     'h2'             => 'How much does it cost to vote?',
     'h3_stima'       => 'Estimated costs of the 2025 regional elections',
-    'last_update'    => 'Last updated: 20 November 2025',
+    'last_update'    => 'Last updated: 20/11/2025',
 
     'p_intro'        => 'Regional elections set in motion a complex “machine”: in 2025 alone, about 18 million Italians will vote at more than 20,000 polling stations. In this article, we quantify the cost of organising the 2025 round of voting in the regions going to the polls, breaking the expenditure down into six categories: polling station staff, printing and materials, logistics and security, institutional communication, voting incentives, digitisation, and data management.',
 
