@@ -18,9 +18,17 @@ $text = [
   'it' => [
     'date' => 'Pubblicato il',
     'sources' => 'Fonti',
+    'infographic' => [
+      'src' => '/article/europe/european-union/photo/beyond-cash-graph-ita.png',
+      'alt' => 'Evoluzione dei pagamenti nell’Eurozona dal 2016 al 2026: quote di contanti, carte e pagamenti mobili.',
+      'width' => 2400,
+      'height' => 1350,
+    ],
     'sections' => [
       ['Dal contante ai pagamenti digitali', <<<'TEXT'
-Se possiamo già pagare con carte, bonifici e smartphone, perché abbiamo bisogno di un euro digitale? Ormai è da oltre sei anni che si parla di questa nuova valuta, spesso però senza veramente riuscire a comprendere il suo funzionamento e le ragioni della sua introduzione. Negli ultimi anni abbiamo assistito ad un progressivo cambiamento nel metodo dei pagamenti effettuati in Europa, con una riduzione del contante nei pagamenti quotidiani nel periodo compreso dal 2016 al 2026 pari al 35% e un aumento del 26% nell’adozione della carta come metodo preferito dai cittadini. Possiamo quindi intuire che il trend negli ultimi anni è stato quello della digitalizzazione, con la conseguente problematica di dover dipendere da sistemi di carte internazionali spesso gestiti da infrastrutture di paesi terzi. Prima di addentrarci nel fulcro del discorso, è opportuno fare una piccola digressione sul significato di “moneta della banca centrale”, ovvero la moneta pubblica che viene emessa da una banca centrale disponibile al pubblico attraverso banconote e monete per i pagamenti in contanti. In contrapposizione a questo vi è il concetto di “moneta privata”, creata dalle banche commerciali comprendente l’ammontare complessivo dei depositi dei conti correnti. Quotidianamente nei pagamenti vi è una costante conversione di queste due diverse monete, che permettono ai cittadini di compiere le diverse transazioni.
+Se possiamo già pagare con carte, bonifici e smartphone, perché abbiamo bisogno di un euro digitale? Ormai è da oltre sei anni che si parla di questa nuova valuta, spesso però senza veramente riuscire a comprendere il suo funzionamento e le ragioni della sua introduzione. Negli ultimi anni abbiamo assistito ad un progressivo cambiamento nel metodo dei pagamenti effettuati in Europa, con una riduzione del contante nei pagamenti quotidiani nel periodo compreso dal 2016 al 2026 pari al 35% e un aumento del 26% nell’adozione della carta come metodo preferito dai cittadini. Possiamo quindi intuire che il trend negli ultimi anni è stato quello della digitalizzazione, con la conseguente problematica di dover dipendere da sistemi di carte internazionali spesso gestiti da infrastrutture di paesi terzi.
+
+Prima di addentrarci nel fulcro del discorso, è opportuno fare una piccola digressione sul significato di “moneta della banca centrale”, ovvero la moneta pubblica che viene emessa da una banca centrale disponibile al pubblico attraverso banconote e monete per i pagamenti in contanti. In contrapposizione a questo vi è il concetto di “moneta privata”, creata dalle banche commerciali comprendente l’ammontare complessivo dei depositi dei conti correnti. Quotidianamente nei pagamenti vi è una costante conversione di queste due diverse monete, che permettono ai cittadini di compiere le diverse transazioni.
 TEXT
       ],
       ["Cos'è l'euro digitale?", <<<'TEXT'
@@ -44,9 +52,17 @@ TEXT
   'en' => [
     'date' => 'Published on',
     'sources' => 'Sources',
+    'infographic' => [
+      'src' => '/article/europe/european-union/photo/beyond-cash-graph-eng.png',
+      'alt' => 'Evolution of payments in the euro area from 2016 to 2026: shares of cash, cards and mobile payments.',
+      'width' => 1774,
+      'height' => 887,
+    ],
     'sections' => [
       ['From cash to digital payments', <<<'TEXT'
-If we can already pay with cards, bank transfers and smartphones, why do we need a digital euro? This new currency has been discussed for more than six years, yet how it would work and why it would be introduced are often poorly understood. In recent years, payment habits in Europe have gradually shifted: between 2016 and 2026, the use of cash for everyday payments fell by 35%, and the adoption of cards as consumers’ preferred payment method rose by 26%. The trend in recent years has therefore been towards digitalisation, raising the problem of reliance on international card schemes often run on payment infrastructure in third countries. Before getting to the heart of the matter, it is useful to clarify what “central bank money” means: public money issued by a central bank and available to the public in the form of banknotes and coins for cash payments. By contrast, “private money”, or commercial bank money, is created by commercial banks and comprises the total deposits held in current accounts. In everyday payments, these two forms of money are constantly converted into one another, enabling people to carry out different transactions.
+If we can already pay with cards, bank transfers and smartphones, why do we need a digital euro? This new currency has been discussed for more than six years, yet how it would work and why it would be introduced are often poorly understood. In recent years, payment habits in Europe have gradually shifted: between 2016 and 2026, the use of cash for everyday payments fell by 35%, and the adoption of cards as consumers’ preferred payment method rose by 26%. The trend in recent years has therefore been towards digitalisation, raising the problem of reliance on international card schemes often run on payment infrastructure in third countries.
+
+Before getting to the heart of the matter, it is useful to clarify what “central bank money” means: public money issued by a central bank and available to the public in the form of banknotes and coins for cash payments. By contrast, “private money”, or commercial bank money, is created by commercial banks and comprises the total deposits held in current accounts. In everyday payments, these two forms of money are constantly converted into one another, enabling people to carry out different transactions.
 TEXT
       ],
       ['What is the digital euro?', <<<'TEXT'
@@ -119,10 +135,17 @@ $sources = [
         </p>
       </header>
 
-      <?php foreach ($text['sections'] as [$heading, $paragraph]): ?>
+      <?php foreach ($text['sections'] as $sectionIndex => [$heading, $paragraph]): ?>
         <section class="article-section">
           <h2><?php echo tp_article_h($heading); ?></h2>
-          <p><?php echo tp_article_h($paragraph); ?></p>
+          <?php foreach (preg_split('/\R\R/', $paragraph) as $paragraphIndex => $part): ?>
+            <p><?php echo tp_article_h($part); ?></p>
+            <?php if ($sectionIndex === 0 && $paragraphIndex === 0): ?>
+              <figure class="media" style="margin:1.25rem 0;">
+                <img src="<?php echo tp_article_h($text['infographic']['src']); ?>" width="<?php echo tp_article_h($text['infographic']['width']); ?>" height="<?php echo tp_article_h($text['infographic']['height']); ?>" alt="<?php echo tp_article_h($text['infographic']['alt']); ?>" loading="lazy" decoding="async">
+              </figure>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </section>
       <?php endforeach; ?>
 
