@@ -33,7 +33,7 @@ $PONTE_I18N = array(
 
     'h2' => 'Cosa ci hanno lasciato le Olimpiadi?',
     'subtitle' => '',
-    'updated' => 'Ultimo aggiornamento: 20/03/2026',
+    'updated' => 'Ultimo aggiornamento: 20 marzo 2026',
 
     'p1' => '5 miliardi e 720 milioni di euro di cui 4 miliardi e 120 milioni solo per le infrastrutture. Queste sono le stime dei costi delle Olimpiadi invernali 2026. Cifre da record. Per farci un’idea di come ogni cittadino ha contribuito alla realizzazione di questo evento facciamo due conti. Semplificando, se approssimiamo il numero dei contribuenti italiani a 41 milioni, applicando una semplice divisione si scopre che ogni contribuente ha pagato circa €100 (€97,56) per la realizzazione delle sole infrastrutture, nonché il 70% della somma totale.',
     'p2_h3' => 'Quanto ne ricava l’economia del Paese?',
@@ -45,7 +45,7 @@ Le Olimpiadi invernali 2026 hanno cercato di seguire appieno questo intento. Cos
 Hanno gioito di un rinnovamento le piste di Bormio e gli impianti dello Stelvio. Livigno è stato valorizzato con cinque nuove piste e con la realizzazione dello Snow Park, poi fulcro delle discipline di freestyle e snowboard.',
     'p3_2' => 'Non sempre però questo proposito di dare nuova vita a infrastrutture già presenti sul territorio è stato seguito.
 Come ben sappiamo, le gare di bob si sono disputate a Cortina d’Ampezzo insieme a skeleton, slittino e altre 13 discipline olimpiche. In particolare è stato deciso di costruire da zero la pista Eugenio Monti, che ha richiesto 118 milioni di euro per la sua costruzione. Quello che forse non molti sanno è che una pista con tutte le carte in tavola per partecipare ai Giochi già era presente a Cesena Torinese. Cesena Pariol, nome della pista, aveva già ospitato gli stessi Giochi già 20 anni prima, nel 2006, la coppa del mondo di bob nel 2009 e i campionati mondiali di slittino nel 2011, ultimo anno di attività. Perché non è stata ristrutturata ma si è preferito la costruzione di una nuova struttura?
-Inoltre, nel piano originale, usato se vogliamo anche come giustificazione della realizzazione della nuova pista, questa doveva ospitare, in un futuro imminente (10-12/03/2026), i Campionati italiani di bob, skeleton e slittino. Invece, visti i problemi tecnico-strutturali, le gare sono state annullate.
+Inoltre, nel piano originale, usato se vogliamo anche come giustificazione della realizzazione della nuova pista, questa doveva ospitare, in un futuro imminente (10-12 marzo 2026), i Campionati italiani di bob, skeleton e slittino. Invece, visti i problemi tecnico-strutturali, le gare sono state annullate.
 Gli obiettivi, i valori delle Olimpiadi vengono sempre seguiti? Abbiamo generato “cattedrali nel deserto” o migliorato la situazione delle infrastrutture? Conviene ancora fare le Olimpiadi?
 Solamente con il tempo scopriremo se avremo raggiunto il traguardo olimpico.',
 
@@ -60,7 +60,7 @@ Solamente con il tempo scopriremo se avremo raggiunto il traguardo olimpico.',
   'en' => array(
     'h2' => 'What did the Olympics leave us?',
     'subtitle' => '',
-    'updated' => 'Last update: 20/03/2026',
+    'updated' => 'Last update: 20 March 2026',
 
     'p1' => '5 billion and 720 million euros, of which 4 billion and 120 million were spent on infrastructure alone. These are the estimated costs of the 2026 Winter Olympics. Record-breaking figures. To understand how much each citizen contributed to the realization of this event, let’s do some quick math. Simplifying, if we approximate the number of Italian taxpayers at 41 million, a simple division shows that each taxpayer paid about €100 (€97.56) for the construction of infrastructure alone, which represents 70% of the total amount.',
     
@@ -74,7 +74,7 @@ The slopes of Bormio and the facilities of Stelvio have also benefited from reno
     
     'p3_2' => 'However, this intention to give new life to existing infrastructure in the area has not always been followed.
 As we know, the bobsleigh competitions were held in Cortina d’Ampezzo together with skeleton, luge, and 13 other Olympic disciplines. In particular, it was decided to build the Eugenio Monti track from scratch, which required 118 million euros for its construction. What perhaps not many people know is that a track fully suitable for hosting the Games already existed in Cesana Torinese. Cesana Pariol, the name of the track, had already hosted the same Games 20 years earlier, in 2006, the Bobsleigh World Cup in 2009, and the Luge World Championships in 2011, the last year it was in operation. Why was it not renovated and instead a new structure built?
-Moreover, in the original plan, used if you will also as a justification for building the new track, it was supposed to host the Italian Championships in bobsleigh, skeleton, and luge in the near future (10–12/03/2026). Instead, due to technical and structural problems, the competitions were canceled.
+Moreover, in the original plan, used if you will also as a justification for building the new track, it was supposed to host the Italian Championships in bobsleigh, skeleton, and luge in the near future (10–12 March 2026). Instead, due to technical and structural problems, the competitions were canceled.
 Are the goals and values of the Olympics always followed? Have we created “cathedrals in the desert” or improved infrastructure? Is it still worth hosting the Olympics?
 Only time will tell whether we have truly reached the Olympic finish line.',
 

@@ -40,7 +40,7 @@ $PONTE_I18N = array(
 
     'h2' => 'Quanto costa veramente il Ponte sullo Stretto di Messina?',
     'subtitle' => 'Analisi tecnica del costo del progetto, dei rischi e dei possibili rincari',
-    'updated' => 'Ultimo aggiornamento: 17/12/2025',
+    'updated' => 'Ultimo aggiornamento: 17 dicembre 2025',
 
     'p1' => 'Del Ponte sullo Stretto di Messina si discute ormai dagli anni Settanta. Nel frattempo sono cambiati i governi, i progetti tecnici e perfino il contesto demografico ed economico del Mezzogiorno, ma una cosa è rimasta costante: la difficoltà di reperire le risorse necessarie alla sua realizzazione.',
     'p2a' => 'Oggi il progetto è stato nuovamente approvato dal CIPESS (Comitato Interministeriale per la Programmazione Economica e lo Sviluppo Sostenibile), con un costo complessivo fissato in ',
@@ -102,7 +102,7 @@ $PONTE_I18N = array(
 
     'h2' => 'How much does the Messina Strait Bridge really cost?',
     'subtitle' => 'Technical analysis of project costs, risks, and potential overruns',
-    'updated' => 'Last updated: 17/12/2025',
+    'updated' => 'Last updated: 17 December 2025',
 
     'p1' => 'The Messina Strait Bridge has been debated since the 1970s. Over time, governments, technical designs, and even the demographic and economic context of Southern Italy have changed. One issue, however, has remained constant: the difficulty of securing the financial resources required to build it.',
     'p2a' => 'The project has recently been approved once again by CIPESS (the Interministerial Committee for Economic Planning and Sustainable Development), with a total estimated cost of ',

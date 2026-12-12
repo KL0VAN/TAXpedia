@@ -33,7 +33,7 @@ $TPL_ARTICLE_I18N = array(
     'meta_desc' => 'Costi, finanziamenti e benefici di Rail Baltica, la nuova ferrovia europea che collegherà Estonia, Lettonia e Lituania alla rete dell’Europa centrale.',
     'h2' => 'Rail Baltica: quanto costa collegare i Paesi baltici all’Europa?',
     'subtitle' => 'Una linea a scartamento europeo per integrare il Baltico, rafforzare i collegamenti con il resto dell’Unione e sostenere anche la mobilità militare.',
-    'updated' => 'Ultimo aggiornamento: 16/09/2026',
+    'updated' => 'Ultimo aggiornamento: 16 settembre 2026',
     'author' => 'A cura di <a href="/aboutus/team/francesco-calabrese-vallino.php?lang=it" style="text-decoration: underline;">Francesco Calabrese Vallino</a>',
     'sources' => 'Fonti',
     'sources_aria' => 'Fonti dell’articolo',
@@ -129,7 +129,7 @@ HTML,
     'source_list' => <<<'HTML'
       <p><a href="https://www.railbaltica.org/news/rail-baltica-introduces-the-outcomes-of-the-updated-cost-benefit-analysis/" target="_blank" rel="noopener noreferrer">RB Rail AS - Updated Cost-Benefit Analysis</a>: costi della prima fase e del progetto completo, inflazione, benefici e impatto economico stimato.</p>
       <p><a href="https://www.eca.europa.eu/ECAPublications/SR-2026-02/SR-2026-02_EN.pdf" target="_blank" rel="noopener noreferrer">Corte dei conti europea - Relazione speciale 02/2026</a>: evoluzione dei costi e ritardi delle grandi infrastrutture di trasporto europee.</p>
-      <p><a href="https://www.railbaltica.org/news/rail-baltica-hosts-diplomatic-briefing-for-heads-of-mission-in-riga/" target="_blank" rel="noopener noreferrer">RB Rail AS - Briefing del 25/03/2026</a>: finanziamenti assicurati e avanzamento della prima fase.</p>
+      <p><a href="https://www.railbaltica.org/news/rail-baltica-hosts-diplomatic-briefing-for-heads-of-mission-in-riga/" target="_blank" rel="noopener noreferrer">RB Rail AS - Briefing del 25 marzo 2026</a>: finanziamenti assicurati e avanzamento della prima fase.</p>
       <p><a href="https://cinea.ec.europa.eu/programmes/connecting-europe-facility_en" target="_blank" rel="noopener noreferrer">Commissione europea, CINEA - Connecting Europe Facility</a>: programma europeo di finanziamento delle infrastrutture strategiche.</p>
 HTML,
   ),
@@ -139,7 +139,7 @@ HTML,
     'meta_desc' => 'The costs, financing and benefits of Rail Baltica, the new European-gauge railway linking Estonia, Latvia and Lithuania to Central Europe.',
     'h2' => 'Rail Baltica: What Does It Cost to Connect the Baltic States to Europe?',
     'subtitle' => 'A European-gauge line designed to integrate the Baltic region, strengthen links with the rest of the EU and support military mobility.',
-    'updated' => 'Last updated: 16/09/2026',
+    'updated' => 'Last updated: 16 September 2026',
     'author' => 'By <a href="/aboutus/team/francesco-calabrese-vallino.php?lang=en" style="text-decoration: underline;">Francesco Calabrese Vallino</a>',
     'sources' => 'Sources',
     'sources_aria' => 'Article sources',
@@ -235,7 +235,7 @@ HTML,
     'source_list' => <<<'HTML'
       <p><a href="https://www.railbaltica.org/news/rail-baltica-introduces-the-outcomes-of-the-updated-cost-benefit-analysis/" target="_blank" rel="noopener noreferrer">RB Rail AS - Updated Cost-Benefit Analysis</a>: first-phase and full-project costs, inflation, benefits and estimated economic impact.</p>
       <p><a href="https://www.eca.europa.eu/ECAPublications/SR-2026-02/SR-2026-02_EN.pdf" target="_blank" rel="noopener noreferrer">European Court of Auditors - Special Report 02/2026</a>: cost evolution and delays affecting major European transport projects.</p>
-      <p><a href="https://www.railbaltica.org/news/rail-baltica-hosts-diplomatic-briefing-for-heads-of-mission-in-riga/" target="_blank" rel="noopener noreferrer">RB Rail AS - Briefing of 25/03/2026</a>: secured financing and progress on the first phase.</p>
+      <p><a href="https://www.railbaltica.org/news/rail-baltica-hosts-diplomatic-briefing-for-heads-of-mission-in-riga/" target="_blank" rel="noopener noreferrer">RB Rail AS - Briefing of 25 March 2026</a>: secured financing and progress on the first phase.</p>
       <p><a href="https://cinea.ec.europa.eu/programmes/connecting-europe-facility_en" target="_blank" rel="noopener noreferrer">European Commission, CINEA - Connecting Europe Facility</a>: the EU funding programme for strategic infrastructure.</p>
 HTML,
   ),

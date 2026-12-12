@@ -64,7 +64,7 @@ $IMP_I18N = array(
     'area_4_title' => 'Partecipazione democratica',
     'area_4_text'  => 'Crediamo che capire come vengono raccolte e spese le risorse pubbliche aiuti i cittadini a partecipare in modo più consapevole al dibattito democratico.',
 
-    'last_update' => 'Ultimo aggiornamento: 12/10/2026',
+    'last_update' => 'Ultimo aggiornamento: 12 ottobre 2026',
   ),
 
   // =========================
@@ -116,19 +116,19 @@ $IMP_I18N = array(
     'area_4_title' => 'Democratic participation',
     'area_4_text'  => 'We believe that understanding how public resources are collected and spent helps citizens participate more consciously in democratic debate.',
 
-    'last_update' => 'Last update: 12/10/2026',
+    'last_update' => 'Last update: 12 October 2026',
   ),
 );
 
 $IMP_STATS = array(
-  array('value' => 27, 'label' => 'stat_1_label', 'desc' => 'stat_1_desc'),
-  array('value' => 50, 'label' => 'stat_2_label', 'desc' => 'stat_2_desc'),
-  array('value' => 30, 'suffix' => '+', 'label' => 'stat_3_label', 'desc' => 'stat_3_desc'),
-  array('value' => 9, 'label' => 'stat_4_label', 'desc' => 'stat_4_desc'),
-  array('value' => 6, 'label' => 'stat_5_label', 'desc' => 'stat_5_desc'),
-  array('value' => 10000, 'suffix' => '+', 'label' => 'stat_6_label', 'desc' => 'stat_6_desc'),
-  array('value' => 150000, 'suffix' => '+', 'label' => 'stat_7_label', 'desc' => 'stat_7_desc'),
-  array('value' => 5, 'label' => 'stat_8_label', 'desc' => 'stat_8_desc'),
+  array('value' => '27',  'label' => 'stat_1_label', 'desc' => 'stat_1_desc'),
+  array('value' => '50',  'label' => 'stat_2_label', 'desc' => 'stat_2_desc'),
+  array('value' => '30+', 'label' => 'stat_3_label', 'desc' => 'stat_3_desc'),
+  array('value' => '9',   'label' => 'stat_4_label', 'desc' => 'stat_4_desc'),
+  array('value' => '6',   'label' => 'stat_5_label', 'desc' => 'stat_5_desc'),
+  array('value' => '10.000+', 'counter_target' => 10000, 'label' => 'stat_6_label', 'desc' => 'stat_6_desc'),
+  array('value' => '150.000+', 'counter_target' => 150000, 'label' => 'stat_7_label', 'desc' => 'stat_7_desc'),
+  array('value' => '5',   'label' => 'stat_8_label', 'desc' => 'stat_8_desc'),
 );
 
 $IMP_AREAS = array(
@@ -394,15 +394,16 @@ if (!function_exists('imp_e')) {
       </div>
 
       <div class="impact-grid">
-        <?php foreach ($IMP_STATS as $stat):
-          $displayValue = number_format($stat['value'], 0, '', $IMP_LANG === 'en' ? ',' : '.') . ($stat['suffix'] ?? '');
-          $formattedValue = htmlspecialchars($displayValue, ENT_QUOTES, 'UTF-8');
-        ?>
+        <?php foreach ($IMP_STATS as $stat): ?>
           <article class="impact-card">
-            <span class="impact-number impact-counter" data-counter-target="<?php echo (int) $stat['value']; ?>">
-              <span class="impact-counter-value" aria-hidden="true"><?php echo $formattedValue; ?></span>
-              <span class="impact-counter-label"><?php echo $formattedValue; ?></span>
-            </span>
+            <?php if (isset($stat['counter_target'])): ?>
+              <span class="impact-number impact-counter" data-counter-target="<?php echo (int) $stat['counter_target']; ?>">
+                <span class="impact-counter-value" aria-hidden="true"><?php echo htmlspecialchars($stat['value'], ENT_QUOTES, 'UTF-8'); ?></span>
+                <span class="impact-counter-label"><?php echo htmlspecialchars($stat['value'], ENT_QUOTES, 'UTF-8'); ?></span>
+              </span>
+            <?php else: ?>
+              <span class="impact-number"><?php echo htmlspecialchars($stat['value'], ENT_QUOTES, 'UTF-8'); ?></span>
+            <?php endif; ?>
             <h3><?php echo imp_e($stat['label']); ?></h3>
             <p><?php echo imp_e($stat['desc']); ?></p>
           </article>

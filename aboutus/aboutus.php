@@ -61,8 +61,6 @@ $ABU_I18N = array(
     'area_research' => 'Ricerca e documentazione',
 
     'collab_h2'  => 'Abbiamo collaborato con:',
-    'collab_pause' => 'Metti in pausa i loghi',
-    'collab_resume' => 'Riprendi lo scorrimento',
   ),
 
   // =========================
@@ -111,8 +109,6 @@ $ABU_I18N = array(
     'area_research' => 'Research and documentation',
 
     'collab_h2'  => 'We collaborated with:',
-    'collab_pause' => 'Pause partner logos',
-    'collab_resume' => 'Resume scrolling',
   ),
 );
 
@@ -271,7 +267,6 @@ $ABU_PARTNERS = array(
   <link rel="stylesheet" href="/styleIndex.css" />
   <link rel="stylesheet" href="AboutUs.css?v=<?php echo filemtime(__DIR__ . '/AboutUs.css'); ?>" />
   <script defer src="team-portraits.js?v=<?php echo filemtime(__DIR__ . '/team-portraits.js'); ?>"></script>
-  <script defer src="partner-carousel.js?v=<?php echo (int) filemtime(__DIR__ . '/partner-carousel.js'); ?>"></script>
 </head>
 <body>
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php'; ?>
@@ -395,31 +390,26 @@ $ABU_PARTNERS = array(
 
     <?php require_once __DIR__ . '/../partials/web-awards.php'; ?>
 
-    <section class="about-page-section collaborations" aria-labelledby="collab-title" data-partner-carousel>
+    <section class="about-page-section collaborations" aria-labelledby="collab-title">
       <header class="page-head collab-head">
         <h2 id="collab-title"><?php echo abu_e('collab_h2'); ?></h2>
       </header>
       <div class="partner-logos">
-        <div class="partner-viewport" id="partner-viewport" role="region" aria-labelledby="collab-title" tabindex="0">
-          <div class="partner-track">
-            <ul class="partner-group">
-              <?php foreach ($ABU_PARTNERS as $partner): ?>
-                <li class="partner-item">
-                  <?php if ($partner['href'] !== ''): ?>
-                    <a class="partner-logo" href="<?php echo htmlspecialchars($partner['href'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($partner['name'], ENT_QUOTES, 'UTF-8'); ?>">
-                  <?php else: ?>
-                    <span class="partner-logo">
-                  <?php endif; ?>
-                    <img src="imm/logo/<?php echo htmlspecialchars($partner['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($partner['name'], ENT_QUOTES, 'UTF-8'); ?>" width="<?php echo (int)$partner['width']; ?>" height="<?php echo (int)$partner['height']; ?>" loading="lazy" decoding="async">
-                  <?php if ($partner['href'] !== ''): ?></a><?php else: ?></span><?php endif; ?>
-                </li>
-              <?php endforeach; ?>
-            </ul>
-          </div>
+        <div class="partner-viewport" role="region" aria-labelledby="collab-title" tabindex="0">
+          <ul class="partner-group">
+            <?php foreach ($ABU_PARTNERS as $partner): ?>
+              <li class="partner-item">
+                <?php if ($partner['href'] !== ''): ?>
+                  <a class="partner-logo" href="<?php echo htmlspecialchars($partner['href'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo htmlspecialchars($partner['name'], ENT_QUOTES, 'UTF-8'); ?>">
+                <?php else: ?>
+                  <span class="partner-logo">
+                <?php endif; ?>
+                  <img src="imm/logo/<?php echo htmlspecialchars($partner['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($partner['name'], ENT_QUOTES, 'UTF-8'); ?>" width="<?php echo (int)$partner['width']; ?>" height="<?php echo (int)$partner['height']; ?>" loading="lazy" decoding="async">
+                <?php if ($partner['href'] !== ''): ?></a><?php else: ?></span><?php endif; ?>
+              </li>
+            <?php endforeach; ?>
+          </ul>
         </div>
-        <button class="partner-toggle" type="button" aria-controls="partner-viewport"
-          data-pause-label="<?php echo abu_e('collab_pause'); ?>"
-          data-resume-label="<?php echo abu_e('collab_resume'); ?>" hidden><?php echo abu_e('collab_pause'); ?></button>
       </div>
     </section>
   </main>

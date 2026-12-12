@@ -86,11 +86,6 @@ function tp_article_valid_date(string $value): bool {
   return $date !== false && $date->format('Y-m-d') === $value;
 }
 
-function tp_article_display_date(string $value): string {
-  // Date-only periods and reference years have no day to display.
-  return tp_article_valid_date($value) ? implode('/', array_reverse(explode('-', $value))) : $value;
-}
-
 function tp_article_registry(): array {
   static $cards;
   if ($cards === null) $cards = require __DIR__ . '/article_data.php';

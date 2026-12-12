@@ -60,45 +60,45 @@ $it = [
     ['Tasso di disoccupazione', 'Picco al 17,3% – 20,9% (2013)', 'In calo verso il 6,6%', '~ 4,5% – 6% (minimi storici)'],
   ],
   'table_caption' => '* TABELLA 1 - dati del PIL croato negli anni dal 2008 al 2025',
-  'photo_caption' => 'Nella foto: Ponte di Pelješac inaugurato il 26 luglio 2022',
+  'photo_caption' => 'nella foto: Ponte di Pelješac inaugurato il 26 luglio 2022',
   'photo_alt' => 'Ponte di Pelješac sul mare, con montagne e nuvole sullo sfondo.',
 ];
 
 $en = [
-  'title' => 'How Much Has Croatia Gained from Joining the EU?',
-  'subtitle' => 'European funding, infrastructure and economic growth since 2013',
+  'title' => 'HOW MUCH HAS CROATIA GAINED FROM JOINING THE EU:',
+  'subtitle' => 'European funds, infrastructure and economic growth from 2013 to the present',
   'paragraphs' => [
     'intro' => [
-      'Croatia became a member of the European Union on 1 July 2013, and more than 10 years later we can see major changes in the country. Since 2013, Croatia has received a net financial surplus of over €20 billion from the EU budget, making possible a genuine transformation of the economy and public infrastructure.',
-      'Today, everyone in Croatia is aware of the substantial help received from the EU, and most citizens have a very positive view of the European Union. During the accession negotiations, however, not everyone was optimistic: Croatia was the first country to go through a new entry procedure, a process that lasted eight years in all. This approach left Croatian citizens very doubtful. It is no coincidence that in the referendum on Croatia’s accession to the EU in January 2012, only 43% of eligible voters went to the polls, and 66% of them supported accession.',
-      'This article looks in detail at how European funds enabled Croatia to achieve strong economic growth and invest in its infrastructure.',
-      'From its accession to the European Union until September 2026, Croatia received €29.17 billion from European funds and paid €7.64 billion into the EU budget, recording a positive net balance of about €21.53 billion, including funding from the national Recovery and Resilience Plan. In the current cycle of strategic reprogramming of funding through 2034, the aim is to reach a positive net balance of more than €30 billion.',
-      'Based on the data and taking population and GDP into account, Croatia is the largest beneficiary of European funds. This is hardly surprising given that it is the EU’s newest Member State.',
-      'Joining the Schengen area and adopting the euro in 2023 were further drivers of growth, enabling Croatia to integrate fully with Europe.',
-      'Joining the Schengen area was not easy for Croatia, which shares a thousand-kilometre border with Bosnia and Herzegovina in an area affected by human trafficking and drug smuggling, as the repeated delays for Bulgaria and Romania showed at the time. Both countries only became full Schengen members in 2025. Despite this, from January 2023 all checks at the land borders with Slovenia and Hungary and at the maritime borders with Italy were lifted.',
-      'Replacing the kuna with the euro also brought benefits: exchange-rate risks fell sharply, since mortgages, savings and public debt were already denominated in euros. It also ensured greater economic stability in terms of interest rates and gave a strong incentive to tourism and foreign investment.',
-      'Croatian tourism grew rapidly after the country joined the European Union, particularly after its entry into the Schengen area and the euro area. EU membership transformed Croatian tourism from an underdeveloped sector into the country’s main economic driver, bringing it to over 20% of national GDP, the highest level of dependence in Europe, and taking annual overnight stays above 110 million.',
-      'From an employment perspective, Croatia is also becoming an increasingly attractive destination for foreign workers because its cost of living is lower than in other EU Member States.',
+      'Croatia became a member of the European Union on 1 July 2013 and, more than ten years later, we can observe major changes in the country. Since 2013, Croatia has recorded a net financial surplus of more than €20 billion from the EU budget, enabling a genuine transformation of its economy and public infrastructure.',
+      'Today, everyone in Croatia is aware of the substantial assistance received from the EU, and most citizens have a very positive view of the European Union. During the accession negotiations, however, not everyone was optimistic: Croatia was, in fact, the first country to experience a new accession procedure, a process that lasted eight years in total. This approach made Croatian citizens very doubtful. It is no coincidence that, in the referendum on Croatia\'s accession to the EU in January 2012, only 43% of eligible voters went to the polls, and 66% of those who voted supported accession.',
+      'In this article, we will examine in detail how European funds have enabled Croatia to achieve strong economic growth and invest in its infrastructure.',
+      'From its accession to the European Union until September 2026, Croatia received €29.17 billion in European funds and contributed €7.64 billion to the EU budget, recording a positive net balance of approximately €21.53 billion, including funds under the National Recovery and Resilience Plan (NRRP). For the current strategic reprogramming cycle in the management of funds through 2034, the aim is to achieve a positive net balance of more than €30 billion. Based on the data and taking population and GDP into account, Croatia is the main beneficiary of European funds, a figure that is hardly surprising considering that it is the EU\'s youngest member state.',
+      'Further factors contributing to the country\'s growth were its entry into the Schengen Area and the adoption of the euro in 2023, which enabled Croatia to achieve full integration with Europe.',
+      'Joining the Schengen Area was not easy for Croatia, which shares a thousand-kilometre border with Bosnia and Herzegovina, in an area affected by human trafficking and drug trafficking, as demonstrated at the time by the repeated postponements concerning Bulgaria and Romania, which became full members of the Schengen Area only in 2025.',
+      'Nevertheless, since January 2023, all land border controls with Slovenia and Hungary, as well as maritime border controls with Italy, have been abolished.',
+      'The decision to replace the kuna with the euro also brought further benefits: exchange rate risks decreased dramatically, as mortgages, savings and public debt were already denominated in euros; greater economic stability in terms of interest rates was ensured; and tourism and foreign investment received a strong boost.',
+      'With Croatia\'s accession to the European Union, and particularly its entry into the Schengen Area and the euro area, Croatian tourism has grown dramatically. Joining the European Union transformed Croatian tourism from a relatively underdeveloped sector into the country\'s main economic driving force, bringing its contribution to more than 20% of national GDP, the highest level of dependence in Europe, and taking annual overnight stays beyond 110 million.',
+      'Furthermore, from an employment perspective, Croatia is becoming an increasingly attractive destination for foreign workers thanks to a lower cost of living compared with other EU member states.',
     ],
     'gdp' => [
-      'Looking more closely at economic growth, Table 1 shows Croatia’s GDP figures before and after accession to the European Union, with particular attention to the most recent years (since 2023).',
-      'More than ten years after EU accession, Croatia’s GDP per capita had risen from 61% of the EU average to 75%, exports had doubled, and unemployment had fallen from 17.3% in 2013 to 4.5%.',
+      'Looking more closely at economic growth, TABLE 1 presents data on Croatian GDP before and after accession to the European Union, with particular attention to recent years, from 2023 to the present.',
+      'More than ten years after joining the EU, Croatia\'s GDP per capita has increased from 61% to 75% of the EU average, exports have doubled, and the unemployment rate has fallen from 17.3% in 2013 to 4.5%.',
     ],
     'infrastructure' => [
-      'European cohesion funds and recovery plans covered the vast majority of public investment in the country.',
-      'A striking example is the construction of the Pelješac Bridge, a project costing about €420 million and financed 85% by the EU. It connected southern Dalmatia and the city of Dubrovnik with the rest of the country, bypassing the coastal corridor of Bosnia and Herzegovina.',
-      'European aid was also crucial to post-earthquake reconstruction. To repair the damage caused by two earthquakes in 2020, which damaged about 65,000 buildings in Zagreb, Petrinja and Sisak County, Croatia received €1 billion from the EU Solidarity Fund and around €1.5 billion from the Recovery and Resilience Facility.',
-      'Other European funds were used to upgrade rail and road networks along the Mediterranean Corridor and develop the port area of Rijeka (Fiume), strengthening the country’s role as an energy and maritime hub in the Adriatic and supporting the development of the blue economy (the maritime economy).',
+      'European cohesion funds and recovery plans have covered the vast majority of public investment in the country.',
+      'A striking example is the construction of the Pelješac Bridge: a project costing approximately €420 million, 85% of which was funded by the EU. It connected southern Dalmatia and the city of Dubrovnik to the rest of the country, bypassing the coastal corridor of Bosnia and Herzegovina.',
+      'European assistance was also crucial in post-earthquake reconstruction. To repair the damage caused by two earthquakes in 2020, which damaged approximately 65,000 buildings in Zagreb, Petrinja and Sisak County, Croatia received €1 billion from the EU Solidarity Fund and approximately €1.5 billion from the Recovery and Resilience Facility.',
+      'Other European funds were used to upgrade the railway and road networks along the Mediterranean Corridor and to develop the port area of Rijeka (Fiume), strengthening the country\'s role as an energy and maritime hub in the Adriatic and promoting the development of the blue economy (maritime economy).',
     ],
     'confidence' => [
-      'Joining the European Union had a major impact on the everyday lives of Croatian citizens, and the way Croatia is perceived internationally has also changed greatly. Those years in the Union have helped Croatia gain confidence in itself: the sense that it is a stronger country and therefore more secure than before it joined the EU.',
-      'Since becoming a full member of the EU, Croatia has taken part in decision-making in the Council of the EU on an equal footing with the other Member States and is involved in all the key procedures for developing policies and adopting European laws. Zagreb’s main objective now is to play a more central role and become more closely integrated into the EU.',
+      'Joining the European Union has had a significant impact on the everyday lives of Croatian citizens, and the international perception of Croatia has also changed considerably. These years in the Union have enabled Croatia to develop confidence in itself: the feeling of being a stronger and, consequently, safer country than it was before joining the EU.',
+      'Since becoming a full member of the EU, Croatia has participated in decision-making processes within the Council of the European Union on an equal footing with the other member states and has been involved in all the fundamental procedures for developing policies and adopting European legislation. Zagreb\'s main objective now is to assume a more central position and become more closely integrated into the EU.',
     ],
     'challenges' => [
-      'On the other side of the coin, joining the EU also brought some challenges.',
-      'Everyone agrees that the reforms Croatia undertook during accession negotiations proved beneficial to Croatian society and citizens. Some, however, believe that after joining the EU Croatia began to backslide in certain areas, particularly in the fight against corruption, the protection of journalists and efforts to safeguard judicial independence. All these areas were heavily affected by the institutions’ loss of independence from political pressure.',
-      'Another adverse factor is demographic decline. Free movement led around 10% of the population, mainly young people, to move abroad in search of better pay, depopulating inland areas and creating labour shortages.',
-      'Another obvious problem is the local imbalance between coastal areas and inland regions. Most European aid and investment has gone to coastal areas and the capital, Zagreb, leaving inland regions behind.',
+      'Looking at the other side of the coin, joining the EU has also brought some challenges.',
+      'Everyone agrees that the reforms undertaken by Croatia during the accession negotiations proved beneficial to Croatian society and its citizens. However, some believe that after joining the EU, Croatia began to take steps backwards in certain areas, particularly in the fight against corruption, the protection of journalists and efforts to guarantee the independence of the judiciary. All these areas have been heavily affected by the erosion of these institutions\' independence from political pressure.',
+      'Another negative factor is demographic decline. Freedom of movement has encouraged approximately 10% of the population, particularly young people, to move abroad in search of higher wages, depopulating inland areas and creating labour shortages.',
+      'Another evident challenge is the regional imbalance between coastal areas and inland regions. Most European assistance and investment have been directed towards coastal areas and the capital, Zagreb, neglecting the inland regions.',
     ],
   ],
   'headings' => [
@@ -107,15 +107,40 @@ $en = [
     'confidence' => 'GREATER CONFIDENCE IN THE COUNTRY',
     'challenges' => 'CHALLENGES',
   ],
-  'columns' => ['Economic indicator', 'Pre-accession (2008–2013)', 'Post-accession (2015–2019)', 'Recent period (2023–2025)'],
-  'rows' => [
-    ['Nominal GDP', '~ €44.8–48.5 bn', '~ €45.4–56.0 bn', '~ €79.8–94.0 bn'],
-    ['Average annual real GDP growth', '−2.2%', '+3.1%', '+3.7% (among the highest in the EU)'],
-    ['GDP per capita (PPP relative to the EU average)', '61% of the EU average (2013)', '~ 65–67%', '~ 75–77% of the EU average'],
-    ['Unemployment rate', 'Peak of 17.3%–20.9% (2013)', 'Falling towards 6.6%', '~ 4.5%–6% (record lows)'],
+  'columns' => [
+    'Economic indicator',
+    'Pre-accession (2008–2013)',
+    'Post-accession (2015–2019)',
+    'Recent period (2023–2025)',
   ],
-  'table_caption' => '* TABLE 1 - Croatian GDP figures from 2008 to 2025',
-  'photo_caption' => 'Pictured: Pelješac Bridge, inaugurated on 26 July 2022',
+  'rows' => [
+    [
+      'Nominal GDP',
+      '~ €44.8–48.5 billion',
+      '~ €45.4–56.0 billion',
+      '~ €79.8–94.0 billion',
+    ],
+    [
+      'Average annual real growth',
+      '−2.2%',
+      '+3.1%',
+      '+3.7% (among the highest in the EU)',
+    ],
+    [
+      'GDP per capita (PPP relative to the EU average)',
+      '61% of the EU average (2013)',
+      '~ 65–67%',
+      '~ 75–77% of the EU average',
+    ],
+    [
+      'Unemployment rate',
+      'Peak of 17.3%–20.9% (2013)',
+      'Declining towards 6.6%',
+      '~ 4.5%–6% (historic lows)',
+    ],
+  ],
+  'table_caption' => 'TABLE 1 – Croatian GDP data from 2008 to 2025.',
+  'photo_caption' => 'Pictured: Pelješac Bridge, inaugurated on 26 July 2022.',
   'photo_alt' => 'Pelješac Bridge over the sea, with mountains and clouds in the background.',
 ];
 
@@ -169,7 +194,7 @@ $text = $lang === 'en' ? $en : $it;
             <p><?= $h($paragraph) ?></p>
             <?php if ($key === 'infrastructure' && $index === 1): ?>
               <figure class="media">
-                <img src="imm/pelje-sac-bridge.png" width="1280" height="805" alt="<?= $h($text['photo_alt']) ?>" loading="lazy" decoding="async">
+                <img src="/article/croatia/imm/pelje-sac-bridge.png" width="1280" height="805" alt="<?= $h($text['photo_alt']) ?>" loading="lazy" decoding="async">
                 <figcaption><?= $h($text['photo_caption']) ?></figcaption>
               </figure>
             <?php endif; ?>
